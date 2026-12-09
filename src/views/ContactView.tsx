@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
 
 export function ContactView() {
@@ -27,8 +27,8 @@ export function ContactView() {
 
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* 3 Luxury Dark Blue & Gold Contact Cards */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {/* 4 Luxury Dark Blue & Gold Contact Cards */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {/* Address Card */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -111,6 +111,35 @@ export function ContactView() {
                   <Mail className="h-3.5 w-3.5" />
                   <span>Kirim Email Langsung</span>
                 </a>
+              </div>
+            </motion.div>
+
+            {/* Operating Hours Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: 0.15 }}
+              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                  Jam Operasional
+                </div>
+                <div className="mt-3 space-y-2.5 text-sm">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#C8962E]/20 pb-2">
+                    <span className="text-slate-200 font-medium">Senin - Jumat</span>
+                    <span className="font-mono font-semibold text-[#F0CE75] tabular-nums">
+                      09:00 - 17:00
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-slate-300 font-medium">Sabtu &amp; Minggu</span>
+                    <span className="font-semibold text-slate-400">Tutup</span>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </div>
