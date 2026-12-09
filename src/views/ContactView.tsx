@@ -1,0 +1,121 @@
+import { motion } from 'motion/react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { COMPANY_INFO } from '../data/company';
+
+export function ContactView() {
+  return (
+    <div className="min-h-[calc(100vh-5rem)] bg-[#F6F8FB] text-[#07172E]">
+      {/* Dark Blue Header */}
+      <section className="relative bg-[#07172E] border-b border-[#C8962E]/40 py-12 sm:py-16 text-white">
+        <div className="pointer-events-none absolute inset-0 architectural-grid-dark opacity-60" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-xs font-semibold tracking-wider text-[#E5BE5E]">
+            Hubungi Kami · {COMPANY_INFO.name}
+          </div>
+          <h1
+            className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white"
+            style={{ textWrap: 'balance' }}
+          >
+            Konsultasi Teknis &amp; Penjadwalan Survei Lapangan
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+            Terhubung langsung dengan tim engineer ELINK melalui kantor pusat kami di Bekasi,
+            saluran WhatsApp resmi, atau korespondensi email korporasi.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* 3 Luxury Dark Blue & Gold Contact Cards */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {/* Address Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                Alamat Kantor Pusat
+              </div>
+              <p className="mt-2 text-base font-semibold leading-relaxed text-white">
+                {COMPANY_INFO.address}
+              </p>
+            </motion.div>
+
+            {/* Phone / WhatsApp Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: 0.05 }}
+              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                  Telepon &amp; WhatsApp Resmi
+                </div>
+                <p className="mt-2 font-mono text-xl font-bold text-white tabular-nums">
+                  {COMPANY_INFO.phoneDisplay}
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href={COMPANY_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded border border-[#F0CE75]/70 gold-gradient-bg px-3.5 py-2 text-xs font-bold text-[#07172E] hover:brightness-105"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>Chat WhatsApp</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  className="inline-flex items-center gap-1.5 rounded border border-[#C8962E]/50 bg-[#0D2546] px-3.5 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>Telepon</span>
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Email Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: 0.1 }}
+              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                  Email Korporasi
+                </div>
+                <p className="mt-2 font-mono text-base sm:text-lg font-semibold text-white break-all">
+                  {COMPANY_INFO.email}
+                </p>
+              </div>
+              <div className="mt-5">
+                <a
+                  href={COMPANY_INFO.emailHref}
+                  className="inline-flex items-center gap-2 rounded border border-[#C8962E]/50 bg-[#0D2546] px-4 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  <span>Kirim Email Langsung</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

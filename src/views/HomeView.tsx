@@ -1,0 +1,396 @@
+import { ChangeEvent, useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, Compass, ImagePlus, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { COMPANY_DISCIPLINES, COMPANY_INFO } from '../data/company';
+import { SERVICES, ServiceCategoryId } from '../data/services';
+import { AboutSection, MainPage } from '../types/navigation';
+import { HeroScene3D } from '../components/HeroScene3D';
+import { HomePhotoSlot } from '../components/HomePhotoSlot';
+
+interface HomeViewProps {
+  isFloatingCta: boolean;
+  onNavigate: (
+    page: MainPage,
+    options?: { aboutSection?: AboutSection; serviceId?: ServiceCategoryId | null }
+  ) => void;
+}
+
+export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const splitSectionRef = useRef<HTMLElement>(null);
+  const [heroUploadedImage, setHeroUploadedImage] = useState<string | null>(null);
+  const [heroStaticError, setHeroStaticError] = useState(false);
+
+  const handleHeroImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setHeroUploadedImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroSectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroBgY = useTransform(heroScroll, [0, 1], ['0%', '20%']);
+  const heroCopyY = useTransform(heroScroll, [0, 1], ['0%', '14%']);
+
+  const { scrollYProgress: splitScroll } = useScroll({
+    target: splitSectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const splitPhotoY = useTransform(splitScroll, [0, 1], [-26, 26]);
+
+  const waHref = `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(
+    COMPANY_INFO.whatsappDefaultMessage
+  )}`;
+
+  return (
+    <div className="relative">
+      {/* FIXED FULL-VIEWPORT 3D IMMERSIVE BACKGROUND ACROSS ENTIRE BERANDA */}
+      <HeroScene3D />
+
+      {/* FOREGROUND SCROLLING ARCHITECTURE */}
+      <div className="relative z-10">
+        {/* 1. OPEN 3D HERO STAGE */}
+        <section
+          ref={heroSectionRef}
+          className="relative flex min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)] flex-col justify-between overflow-hidden border-b border-[#C8962E]/35"
+        >
+          {/* Subtle Parallax Photo Layer blended cleanly into the 3D Space */}
+          <motion.div
+            style={{ y: heroBgY }}
+            className="pointer-events-none absolute inset-0 -top-12 -bottom-12 opacity-22"
+          >
+            <HomePhotoSlot
+              src="/images/home/hero-bg.jpg"
+              alt="Fasilitas Pembangkit Energi dan Infrastruktur Industri PT Energi Lintang Kalima"
+              recommendedSize="1920 x 1080 px"
+              aspectLabel="16:9 Full-Bleed"
+              className="h-full w-full bg-transparent"
+              imgClassName="h-full w-full object-cover"
+              overlayClassName="absolute inset-0 bg-gradient-to-r from-[#07172E] via-[#07172E]/70 to-transparent"
+            />
+          </motion.div>
+
+          {/* Hairline Metallic Gold Framing Perimeter */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 sm:inset-x-8 top-4 bottom-4 border border-[#C8962E]/20"
+          />
+
+          <div className="relative z-10 mx-auto w-full max-w-7xl flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              {/* Left Executive Copy sitting over open 3D stage */}
+              <motion.div
+                style={{ y: heroCopyY }}
+                className="lg:col-span-7 space-y-6 rounded-lg border border-[#C8962E]/30 bg-[#07172E]/72 p-6 sm:p-9 shadow-[0_24px_70px_rgba(4,12,26,0.55)]"
+              >
+                <h1
+                  className="font-display font-bold tracking-tight text-white leading-[1.08]"
+                  style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.5rem)', textWrap: 'balance' }}
+                >
+                  Presisi Rekayasa Industri,{' '}
+                  <span className="gold-gradient-text">
+                    Sertifikasi &amp; Keandalan Energi
+                  </span>
+                </h1>
+
+                <p className="max-w-xl text-base sm:text-[17px] leading-relaxed text-slate-200">
+                  Mitra strategis korporasi dan manufaktur nasional untuk sertifikasi keselamatan K3
+                  (SILO/SIA, SLO, SLF), inspeksi mekanikal &amp; elektrikal, Welding Inspector &amp; NDT,
+                  instalasi sistem tenaga, serta penyediaan operator berlisensi resmi.
+                </p>
+
+                {/* Morphing Hero CTA + Secondary Action */}
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <motion.a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    animate={{
+                      opacity: isFloatingCta ? 0.35 : 1,
+                      scale: isFloatingCta ? 0.94 : 1,
+                    }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex items-center gap-2.5 rounded border border-[#F0CE75] gold-gradient-bg px-6 py-3.5 text-sm font-bold text-[#07172E] shadow-[0_10px_30px_rgba(200,150,46,0.28)] transition-transform duration-150 hover:brightness-105 active:scale-[0.98] whitespace-nowrap"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Konsultasi Gratis</span>
+                  </motion.a>
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('layanan', { serviceId: null })}
+                    className="inline-flex items-center gap-2 rounded border border-[#C8962E]/55 bg-[#0D2546]/90 px-6 py-3.5 text-sm font-semibold text-[#F0CE75] transition-colors hover:border-[#F0CE75] hover:bg-[#13325E] cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Lihat Layanan</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </motion.div>
+
+              {/* Right Column: Image Upload Placeholder Frame over 3D Stage */}
+              <div className="lg:col-span-5 flex items-center justify-center">
+                <div className="relative w-full max-w-md aspect-[4/5] rounded-lg border border-[#C8962E]/55 bg-[#07172E]/55 p-2 shadow-[0_20px_60px_rgba(4,12,26,0.45)]">
+                  <span className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t border-l border-[#E5BE5E]" />
+                  <span className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t border-r border-[#E5BE5E]" />
+                  <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 border-b border-l border-[#E5BE5E]" />
+                  <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
+
+                  {heroUploadedImage ? (
+                    <div className="relative h-full w-full overflow-hidden rounded">
+                      <img
+                        src={heroUploadedImage}
+                        alt="Pratinjau gambar utama PT Energi Lintang Kalima"
+                        className="h-full w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setHeroUploadedImage(null)}
+                        aria-label="Hapus gambar yang diunggah"
+                        className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded border border-[#C8962E]/70 bg-[#07172E]/90 text-[#F0CE75] hover:bg-[#0D2546] cursor-pointer"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ) : !heroStaticError ? (
+                    <div className="relative h-full w-full overflow-hidden rounded">
+                      <img
+                        src="/images/home/elink1.png"
+                        alt="Inspeksi lapangan tim engineer PT Energi Lintang Kalima (ELINK)"
+                        referrerPolicy="no-referrer"
+                        onError={() => setHeroStaticError(true)}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <label className="flex h-full w-full cursor-pointer flex-col items-center justify-center rounded border border-dashed border-[#C8962E]/45 architectural-grid-dark bg-[#07172E]/40 p-6 text-center transition-colors hover:border-[#F0CE75] hover:bg-[#0D2546]/50">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleHeroImageUpload}
+                        className="sr-only"
+                      />
+                      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546]/85 text-[#F0CE75]">
+                        <ImagePlus className="h-6 w-6" />
+                      </div>
+                      <span className="text-sm font-semibold text-white">
+                        Placeholder Upload Gambar
+                      </span>
+                      <span className="mt-1.5 font-mono text-[11px] text-[#E5BE5E]">
+                        /images/home/elink1.png
+                      </span>
+                      <span className="mt-1 text-xs text-slate-300">
+                        Klik untuk unggah pratinjau (4:5 · 800 x 1000 px)
+                      </span>
+                    </label>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        {/* OPEN 3D BREATHING CORRIDOR */}
+        <div className="h-14 sm:h-20" aria-hidden="true" />
+
+        {/* 2. 50/50 ASYMMETRIC SPLIT EDITORIAL PANEL FLOATING OVER 3D WORLD */}
+        <section
+          ref={splitSectionRef}
+          className="relative py-8 lg:py-12"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-xl border border-[#C8962E]/50 bg-[#F6F8FB]/94 p-6 sm:p-10 lg:p-12 text-[#07172E] shadow-[0_30px_90px_rgba(4,12,26,0.55)]">
+              <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+                {/* Left: Half-Page Split Photo Slot with Offset Gold Frame */}
+                <div className="lg:col-span-6 flex">
+                  <motion.div
+                    style={{ y: splitPhotoY }}
+                    className="relative w-full min-h-[300px] lg:min-h-[440px]"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="absolute -top-3 -left-3 right-3 bottom-3 rounded border border-[#C8962E]"
+                    />
+                    <HomePhotoSlot
+                      src="/images/home/elink2.png"
+                      alt="Inspeksi panel elektrikal oleh tim engineer PT Energi Lintang Kalima (ELINK)"
+                      recommendedSize="1200 x 900 px"
+                      aspectLabel="4:3 Editorial Split"
+                      className="relative h-full w-full rounded border border-[#07172E]/15 shadow-xl"
+                      imgClassName="h-full w-full object-cover object-top"
+                    />
+                  </motion.div>
+                </div>
+
+                {/* Right: Executive Intro Copy */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="lg:col-span-6 flex flex-col justify-center space-y-6"
+                >
+                  <div className="text-xs font-semibold tracking-wider text-[#B8841E]">
+                    Profil Singkat Perusahaan · PT Energi Lintang Kalima
+                  </div>
+
+                  <h2
+                    className="font-display font-bold tracking-tight text-[#07172E] leading-[1.15]"
+                    style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)', textWrap: 'balance' }}
+                  >
+                    Standar Rekayasa Terintegrasi dari Konsultasi hingga Sertifikasi Laik Operasi
+                  </h2>
+
+                  <p className="text-base leading-relaxed text-[#0D2546]/90">
+                    Berbasis di Bekasi, Jawa Barat, ELINK hadir sebagai solusi menyeluruh bagi industri
+                    manufaktur, pembangkitan energi, pergudangan, dan gedung komersial. Setiap proyek
+                    dijalankan dengan prinsip keselamatan 3S (Sebelum, Sesaat, dan Sesudah) untuk
+                    menjamin ketepatan waktu dan nol insiden.
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-y border-[#C8962E]/35 py-4 text-sm font-medium text-[#0D2546]">
+                    {COMPANY_DISCIPLINES.map((discipline) => (
+                      <div key={discipline} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#C8962E] shrink-0" />
+                        <span>{discipline}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('tentang', { aboutSection: 'profil' })}
+                      className="inline-flex items-center gap-2 rounded bg-[#07172E] px-6 py-3 text-sm font-semibold text-[#F0CE75] border border-[#C8962E]/70 transition-colors hover:bg-[#0D2546] cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Baca Profil &amp; Legalitas</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('tentang', { aboutSection: 'visi-misi' })}
+                      className="text-sm font-semibold text-[#0D2546] underline decoration-[#C8962E] underline-offset-4 hover:text-[#B8841E] cursor-pointer whitespace-nowrap"
+                    >
+                      Visi &amp; Misi Perusahaan
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* OPEN 3D BREATHING CORRIDOR */}
+        <div className="h-16 sm:h-24" aria-hidden="true" />
+
+        {/* 3. HIGH-LEVEL 6 SERVICE PILLARS OVERVIEW FLOATING OVER 3D SCENE */}
+        <section className="relative py-10 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-xl border border-[#C8962E]/45 bg-[#FFFFFF]/93 p-6 sm:p-10 lg:p-12 text-[#07172E] shadow-[0_30px_90px_rgba(4,12,26,0.55)]">
+              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-10">
+                <div>
+                  <div className="text-xs font-semibold tracking-wider text-[#B8841E]">
+                    Ringkasan Pilar Layanan
+                  </div>
+                  <h2
+                    className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#07172E]"
+                    style={{ textWrap: 'balance' }}
+                  >
+                    Enam Layanan Utama Teknik &amp; Kepatuhan Industri
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('layanan', { serviceId: null })}
+                  className="inline-flex items-center gap-2 self-start rounded border border-[#07172E] bg-[#07172E] px-5 py-2.5 text-sm font-semibold text-[#F0CE75] transition-colors hover:bg-[#0D2546] cursor-pointer whitespace-nowrap"
+                >
+                  <span>Buka Katalog Lengkap Layanan</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {SERVICES.map((service, idx) => (
+                  <motion.div
+                    key={service.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                    className="group flex flex-col justify-between rounded-lg border border-[#C8962E]/45 bg-[#07172E] p-6 text-white transition-all duration-200 hover:border-[#F0CE75] hover:-translate-y-0.5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between border-b border-[#C8962E]/25 pb-3">
+                        <span className="font-mono text-xs font-semibold text-[#E5BE5E] tabular-nums">
+                          {service.index}
+                        </span>
+                        <Compass className="h-4 w-4 text-[#C8962E] transition-transform duration-200 group-hover:rotate-45" />
+                      </div>
+                      <h3 className="mt-4 font-display text-lg font-bold text-white">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                        {service.shortSummary}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#C8962E]/20">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('layanan', { serviceId: service.id })}
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[#F0CE75] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <span>Lihat Ruang Lingkup di Layanan</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. EXECUTIVE CONVERSION BAND OVER 3D FINALE */}
+        <section className="relative py-16 lg:py-24">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-lg border border-[#C8962E]/65 bg-[#0D2546]/88 p-8 sm:p-12 text-center shadow-[0_24px_80px_rgba(4,12,26,0.65)]">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded border border-[#C8962E]/60 bg-[#07172E] text-[#F0CE75]">
+                <ShieldCheck className="h-6 w-6" />
+              </div>
+              <h2
+                className="font-display text-2xl sm:text-3xl font-bold text-white"
+                style={{ textWrap: 'balance' }}
+              >
+                Siap Menjaga Keandalan &amp; Kepatuhan Fasilitas Industri Anda
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                Diskusikan kebutuhan sertifikasi K3, inspeksi mekanikal-elektrikal, pengujian NDT,
+                atau instalasi sistem energi bersama tim teknis PT Energi Lintang Kalima.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded border border-[#F0CE75] gold-gradient-bg px-6 py-3 text-sm font-bold text-[#07172E] transition-transform hover:brightness-105 active:scale-[0.98]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Konsultasi Gratis via WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
