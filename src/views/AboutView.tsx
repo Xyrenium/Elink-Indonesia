@@ -122,6 +122,18 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#07172E]">
                   {COMPANY_INFO.name} ({COMPANY_INFO.shortName})
                 </h2>
+
+                <div className="relative overflow-hidden rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-1.5 shadow-md">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded">
+                    <img
+                      src="/images/home/elink5.jpeg"
+                      alt="Tim manajemen dan engineer PT Energi Lintang Kalima (ELINK)"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
                   PT Energi Lintang Kalima (ELINK) adalah perusahaan jasa teknik dan rekayasa
                   industri yang berdedikasi menghadirkan solusi terpadu di bidang{' '}

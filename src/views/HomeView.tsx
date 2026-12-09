@@ -89,7 +89,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
               {/* Left Executive Copy sitting over open 3D stage */}
               <motion.div
                 style={{ y: heroCopyY }}
-                className="lg:col-span-7 space-y-6 rounded-lg border border-[#C8962E]/30 bg-[#07172E]/72 p-6 sm:p-9 shadow-[0_24px_70px_rgba(4,12,26,0.55)]"
+                className="lg:col-span-6 space-y-6 rounded-lg border border-[#C8962E]/30 bg-[#07172E]/72 p-6 sm:p-9 shadow-[0_24px_70px_rgba(4,12,26,0.55)]"
               >
                 <h1
                   className="font-display font-bold tracking-tight text-white leading-[1.08]"
@@ -135,9 +135,9 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                 </div>
               </motion.div>
 
-              {/* Right Column: Image Upload Placeholder Frame over 3D Stage */}
-              <div className="lg:col-span-5 flex items-center justify-center">
-                <div className="relative w-full max-w-md aspect-[4/5] rounded-lg border border-[#C8962E]/55 bg-[#07172E]/55 p-2 shadow-[0_20px_60px_rgba(4,12,26,0.45)]">
+              {/* Right Column: Visual Showcase over 3D Stage */}
+              <div className="lg:col-span-6 flex items-center justify-center">
+                <div className="relative w-full aspect-video rounded-lg border border-[#C8962E]/55 bg-[#07172E]/55 p-2 shadow-[0_20px_60px_rgba(4,12,26,0.45)]">
                   <span className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t border-l border-[#E5BE5E]" />
                   <span className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t border-r border-[#E5BE5E]" />
                   <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 border-b border-l border-[#E5BE5E]" />
@@ -162,11 +162,11 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   ) : !heroStaticError ? (
                     <div className="relative h-full w-full overflow-hidden rounded">
                       <img
-                        src="/images/home/elink1.png"
-                        alt="Inspeksi lapangan tim engineer PT Energi Lintang Kalima (ELINK)"
+                        src="/images/home/elink6.jpeg"
+                        alt="Operasional proyek dan konstruksi PT Energi Lintang Kalima (ELINK)"
                         referrerPolicy="no-referrer"
                         onError={() => setHeroStaticError(true)}
-                        className="h-full w-full object-cover object-top"
+                        className="h-full w-full object-cover"
                       />
                     </div>
                   ) : (
@@ -184,10 +184,10 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                         Placeholder Upload Gambar
                       </span>
                       <span className="mt-1.5 font-mono text-[11px] text-[#E5BE5E]">
-                        /images/home/elink1.png
+                        /images/home/elink6.jpeg
                       </span>
                       <span className="mt-1 text-xs text-slate-300">
-                        Klik untuk unggah pratinjau (4:5 · 800 x 1000 px)
+                        Klik untuk unggah pratinjau (16:9 · 1280 x 720 px)
                       </span>
                     </label>
                   )}
@@ -361,31 +361,46 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
 
         {/* 5. EXECUTIVE CONVERSION BAND OVER 3D FINALE */}
         <section className="relative py-16 lg:py-24">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-lg border border-[#C8962E]/65 bg-[#0D2546]/88 p-8 sm:p-12 text-center shadow-[0_24px_80px_rgba(4,12,26,0.65)]">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded border border-[#C8962E]/60 bg-[#07172E] text-[#F0CE75]">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
-              <h2
-                className="font-display text-2xl sm:text-3xl font-bold text-white"
-                style={{ textWrap: 'balance' }}
-              >
-                Siap Menjaga Keandalan &amp; Kepatuhan Fasilitas Industri Anda
-              </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-                Diskusikan kebutuhan sertifikasi K3, inspeksi mekanikal-elektrikal, pengujian NDT,
-                atau instalasi sistem energi bersama tim teknis PT Energi Lintang Kalima.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded border border-[#F0CE75] gold-gradient-bg px-6 py-3 text-sm font-bold text-[#07172E] transition-transform hover:brightness-105 active:scale-[0.98]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Konsultasi Gratis via WhatsApp</span>
-                </a>
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-xl border border-[#C8962E]/65 bg-[#0D2546]/90 p-6 sm:p-10 shadow-[0_24px_80px_rgba(4,12,26,0.65)]">
+              <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <div className="relative h-full min-h-[280px] aspect-[3/4] lg:aspect-auto overflow-hidden rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-1.5 shadow-xl">
+                    <img
+                      src="/images/home/elink3.jpeg"
+                      alt="Tim fabrikasi dan pengelasan PT Energi Lintang Kalima (ELINK)"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full rounded object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 flex flex-col justify-center text-left space-y-5 lg:pl-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded border border-[#C8962E]/60 bg-[#07172E] text-[#F0CE75]">
+                    <ShieldCheck className="h-6 w-6" />
+                  </div>
+                  <h2
+                    className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight"
+                    style={{ textWrap: 'balance' }}
+                  >
+                    Siap Menjaga Keandalan &amp; Kepatuhan Fasilitas Industri Anda
+                  </h2>
+                  <p className="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Diskusikan kebutuhan sertifikasi K3, inspeksi mekanikal-elektrikal, pengujian NDT,
+                    atau instalasi sistem energi bersama tim teknis PT Energi Lintang Kalima.
+                  </p>
+                  <div className="pt-2">
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded border border-[#F0CE75] gold-gradient-bg px-6 py-3.5 text-sm font-bold text-[#07172E] transition-transform hover:brightness-105 active:scale-[0.98]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Konsultasi Gratis via WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

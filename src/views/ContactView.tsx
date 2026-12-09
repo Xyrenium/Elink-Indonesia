@@ -27,121 +27,144 @@ export function ContactView() {
 
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* 4 Luxury Dark Blue & Gold Contact Cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Address Card */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+            {/* Left: Field Inspection Photo (/images/home/elink4.jpeg) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
-              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl"
+              className="lg:col-span-5 flex"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
-                <MapPin className="h-5 w-5" />
+              <div className="relative w-full aspect-square lg:aspect-auto rounded-lg border border-[#C8962E]/70 bg-[#07172E] p-2 shadow-xl">
+                <span className="pointer-events-none absolute top-3.5 left-3.5 z-10 h-3 w-3 border-t border-l border-[#E5BE5E]" />
+                <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 h-3 w-3 border-t border-r border-[#E5BE5E]" />
+                <span className="pointer-events-none absolute bottom-3.5 left-3.5 z-10 h-3 w-3 border-b border-l border-[#E5BE5E]" />
+                <span className="pointer-events-none absolute bottom-3.5 right-3.5 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
+                <img
+                  src="/images/home/elink4.jpeg"
+                  alt="Inspeksi alat berat oleh tim engineer PT Energi Lintang Kalima (ELINK)"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full rounded object-cover"
+                />
               </div>
-              <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                Alamat Kantor Pusat
-              </div>
-              <p className="mt-2 text-base font-semibold leading-relaxed text-white">
-                {COMPANY_INFO.address}
-              </p>
             </motion.div>
 
-            {/* Phone / WhatsApp Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: 0.05 }}
-              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
-            >
-              <div>
+            {/* Right: 4 Luxury Dark Blue & Gold Contact Cards (2x2 Grid) */}
+            <div className="lg:col-span-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {/* Address Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.05 }}
+                className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl"
+              >
                 <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
-                  <Phone className="h-5 w-5" />
+                  <MapPin className="h-5 w-5" />
                 </div>
                 <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                  Telepon &amp; WhatsApp Resmi
+                  Alamat Kantor Pusat
                 </div>
-                <p className="mt-2 font-mono text-xl font-bold text-white tabular-nums">
-                  {COMPANY_INFO.phoneDisplay}
+                <p className="mt-2 text-base font-semibold leading-relaxed text-white">
+                  {COMPANY_INFO.address}
                 </p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <a
-                  href={COMPANY_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded border border-[#F0CE75]/70 gold-gradient-bg px-3.5 py-2 text-xs font-bold text-[#07172E] hover:brightness-105"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  <span>Chat WhatsApp</span>
-                </a>
-                <a
-                  href={COMPANY_INFO.phoneHref}
-                  className="inline-flex items-center gap-1.5 rounded border border-[#C8962E]/50 bg-[#0D2546] px-3.5 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  <span>Telepon</span>
-                </a>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Email Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: 0.1 }}
-              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
-                  <Mail className="h-5 w-5" />
+              {/* Phone / WhatsApp Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.1 }}
+                className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                    Telepon &amp; WhatsApp Resmi
+                  </div>
+                  <p className="mt-2 font-mono text-xl font-bold text-white tabular-nums">
+                    {COMPANY_INFO.phoneDisplay}
+                  </p>
                 </div>
-                <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                  Email Korporasi
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href={COMPANY_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded border border-[#F0CE75]/70 gold-gradient-bg px-3.5 py-2 text-xs font-bold text-[#07172E] hover:brightness-105"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>Chat WhatsApp</span>
+                  </a>
+                  <a
+                    href={COMPANY_INFO.phoneHref}
+                    className="inline-flex items-center gap-1.5 rounded border border-[#C8962E]/50 bg-[#0D2546] px-3.5 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>Telepon</span>
+                  </a>
                 </div>
-                <p className="mt-2 font-mono text-base sm:text-lg font-semibold text-white break-all">
-                  {COMPANY_INFO.email}
-                </p>
-              </div>
-              <div className="mt-5">
-                <a
-                  href={COMPANY_INFO.emailHref}
-                  className="inline-flex items-center gap-2 rounded border border-[#C8962E]/50 bg-[#0D2546] px-4 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
-                >
-                  <Mail className="h-3.5 w-3.5" />
-                  <span>Kirim Email Langsung</span>
-                </a>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Operating Hours Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: 0.15 }}
-              className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                  Jam Operasional
-                </div>
-                <div className="mt-3 space-y-2.5 text-sm">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#C8962E]/20 pb-2">
-                    <span className="text-slate-200 font-medium">Senin - Jumat</span>
-                    <span className="font-mono font-semibold text-[#F0CE75] tabular-nums">
-                      09:00 - 17:00
-                    </span>
+              {/* Email Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.15 }}
+                className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                    <Mail className="h-5 w-5" />
                   </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-slate-300 font-medium">Sabtu &amp; Minggu</span>
-                    <span className="font-semibold text-slate-400">Tutup</span>
+                  <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                    Email Korporasi
+                  </div>
+                  <p className="mt-2 font-mono text-base sm:text-lg font-semibold text-white break-all">
+                    {COMPANY_INFO.email}
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <a
+                    href={COMPANY_INFO.emailHref}
+                    className="inline-flex items-center gap-2 rounded border border-[#C8962E]/50 bg-[#0D2546] px-4 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>Kirim Email Langsung</span>
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Operating Hours Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.2 }}
+                className="rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-7 text-white shadow-xl flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex h-11 w-11 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75]">
+                    <Clock className="h-5 w-5" />
+                  </div>
+                  <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
+                    Jam Operasional
+                  </div>
+                  <div className="mt-3 space-y-2.5 text-sm">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#C8962E]/20 pb-2">
+                      <span className="text-slate-200 font-medium">Senin - Jumat</span>
+                      <span className="font-mono font-semibold text-[#F0CE75] tabular-nums">
+                        09:00 - 17:00
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-300 font-medium">Sabtu &amp; Minggu</span>
+                      <span className="font-semibold text-slate-400">Tutup</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </section>
