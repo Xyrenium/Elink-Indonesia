@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   FileCheck2,
@@ -35,7 +36,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
     return `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
   };
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {service && (
         <motion.div
@@ -44,7 +45,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#040D1B]/80 p-3 sm:p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#040D1B]/80 p-4 sm:p-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="service-modal-title"
@@ -55,7 +56,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-[#C8962E]/70 bg-[#07172E] shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="relative flex max-h-[88vh] sm:max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-[#C8962E]/70 bg-[#07172E] shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
           >
             {/* Gold Top Accent Line */}
             <div className="h-1 w-full gold-gradient-bg shrink-0" />
@@ -200,4 +201,8 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
       )}
     </AnimatePresence>
   );
+
+  return typeof document !== 'undefined'
+    ? createPortal(modalContent, document.body)
+    : modalContent;
 }
