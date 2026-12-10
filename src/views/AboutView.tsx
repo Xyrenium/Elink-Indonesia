@@ -127,7 +127,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                   <div className="aspect-[16/10] w-full overflow-hidden rounded">
                     <img
                       src="/images/home/elink5.jpeg"
-                      alt="Tim manajemen dan engineer PT Energi Lintang Kalima (ELINK)"
+                      alt="Tim manajemen dan engineer PT ENERGI LINTANG KALIMA (ELINK)"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -135,33 +135,31 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 </div>
 
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
-                  PT Energi Lintang Kalima (ELINK) adalah perusahaan jasa teknik dan rekayasa
-                  industri yang berdedikasi menghadirkan solusi terpadu di bidang{' '}
-                  <strong className="font-semibold text-[#07172E]">
-                    Consultant, Certification, Inspection, Service, Installer, Welding Inspector &amp;
-                    NDT, serta Technical &amp; Manpower
-                  </strong>
-                  .
+                  PT. ENERGI LINTANG KALIMA (ELINK) adalah perusahaan jasa dengan dukungan tenaga
+                  ahli dan personel yang bersertifikat serta memiliki kompetensi di masing - masing
+                  bidang.
                 </p>
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
-                  Dengan dukungan tenaga ahli mekanikal, elektrikal, inspektor pengelasan, dan
-                  personel K3 bersertifikat, kami membantu perusahaan manufaktur, energi, logistik,
-                  dan gedung komersial memastikan seluruh fasilitas beroperasi sesuai regulasi
-                  keselamatan kerja nasional serta standar teknis internasional.
+                  Kami berdedikasi menghadirkan solusi terpadu di bidang{' '}
+                  <strong className="font-semibold text-[#07172E]">
+                    Consultant, Certification, Inspection, Service, Welding Inspector &amp; NDT,
+                    serta Technical &amp; Manpower
+                  </strong>
+                  .
                 </p>
 
                 <div className="pt-2">
                   <h3 className="font-display text-sm font-bold text-[#07172E] mb-3">
-                    Tujuh Pilar Kompetensi Utama
+                    Tujuh Pilar Utama Kami
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-flow-col sm:grid-rows-4 gap-3">
                     {COMPANY_DISCIPLINES.map((item, idx) => (
                       <div
                         key={item}
                         className="flex items-center gap-3 rounded border border-[#C8962E]/30 bg-[#F6F8FB] px-4 py-3 text-sm font-semibold text-[#07172E]"
                       >
                         <span className="font-mono text-xs text-[#B8841E] tabular-nums">
-                          0{idx + 1}
+                          0{idx + 1}.
                         </span>
                         <span>{item}</span>
                       </div>
@@ -229,7 +227,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                     <span className="text-xs font-bold tracking-wider">Visi Perusahaan</span>
                   </div>
                   <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-white">
-                    Komitmen Keunggulan &amp; Budaya Keselamatan 3S
+                    Komitmen Keunggulan dan Budaya 3S
                   </h2>
                   <div className="mt-8 space-y-5">
                     {VISION_POINTS.map((point, index) => (
@@ -260,7 +258,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                     <span className="text-xs font-bold tracking-wider">Misi Perusahaan</span>
                   </div>
                   <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#07172E]">
-                    Efisiensi Operasional &amp; Inovasi Layanan Industri
+                    Efisiensi Operasional dan Inovasi Layanan
                   </h2>
                   <div className="mt-8 space-y-5">
                     {MISSION_POINTS.map((point, index) => (

@@ -5,7 +5,7 @@ export interface LegalRecord {
 }
 
 export const COMPANY_INFO = {
-  name: 'PT Energi Lintang Kalima',
+  name: 'PT ENERGI LINTANG KALIMA',
   shortName: 'ELINK',
   tagline: 'Industrial & Energy Engineering Partner',
   address: 'VMG 3 Blok SO5 No. 6 Bekasi - Jawa Barat 17610',
@@ -15,7 +15,7 @@ export const COMPANY_INFO = {
   email: 'services@elinkindonesia',
   emailHref: 'mailto:services@elinkindonesia',
   whatsappDefaultMessage:
-    'Halo tim PT Energi Lintang Kalima (ELINK), saya ingin berkonsultasi mengenai layanan sertifikasi, inspeksi, atau rekayasa teknik industri.',
+    'Halo tim PT ENERGI LINTANG KALIMA (ELINK), saya ingin berkonsultasi mengenai layanan sertifikasi, inspeksi, atau rekayasa teknik industri.',
 };
 
 export const LEGAL_RECORDS: LegalRecord[] = [

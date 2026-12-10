@@ -28,5 +28,7 @@ export const CLIENT_LOGOS: ClientLogoSlot[] = [
   { id: 'client-11', src: '/clients/teatree.png', alt: 'Logo Klien 11' },
   { id: 'client-12', src: '/clients/trusindo.jpg', alt: 'Logo Klien 12' },
   { id: 'client-13', src: '/clients/sensiory.png', alt: 'Logo Klien 13' },
-  { id: 'client-14', src: '/clients/f683bc4a248b76fb0fa23f0b91c81759.webp', alt: 'Logo Klien 14' },
+  { id: 'client-14', src: '/clients/jinggo.jpeg', alt: 'Logo Klien 14' },
+  { id: 'client-15', src: '/clients/cipto.jpeg', alt: 'Logo Klien 15' },
+  { id: 'client-16', src: '/clients/transindo.jpeg', alt: 'Logo Klien 16' },
 ];

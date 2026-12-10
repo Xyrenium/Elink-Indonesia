@@ -69,7 +69,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
           >
             <HomePhotoSlot
               src="/images/home/hero-bg.jpg"
-              alt="Fasilitas Pembangkit Energi dan Infrastruktur Industri PT Energi Lintang Kalima"
+              alt="Fasilitas Pembangkit Energi dan Infrastruktur Industri PT ENERGI LINTANG KALIMA"
               recommendedSize="1920 x 1080 px"
               aspectLabel="16:9 Full-Bleed"
               className="h-full w-full bg-transparent"
@@ -95,17 +95,41 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   className="font-display font-bold tracking-tight text-white leading-[1.08]"
                   style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.5rem)', textWrap: 'balance' }}
                 >
-                  Presisi Rekayasa Industri,{' '}
-                  <span className="gold-gradient-text">
-                    Sertifikasi &amp; Keandalan Energi
-                  </span>
+                  Presisi &amp;{' '}
+                  <span className="gold-gradient-text">Keandalan</span>
                 </h1>
 
-                <p className="max-w-xl text-base sm:text-[17px] leading-relaxed text-slate-200">
-                  Mitra strategis korporasi dan manufaktur nasional untuk sertifikasi keselamatan K3
-                  (SILO/SIA, SLO, SLF), inspeksi mekanikal &amp; elektrikal, Welding Inspector &amp; NDT,
-                  instalasi sistem tenaga, serta penyediaan operator berlisensi resmi.
-                </p>
+                <div className="space-y-3 text-base sm:text-[17px] leading-relaxed text-slate-200">
+                  <p className="font-medium text-white">
+                    Mitra strategis untuk berkolaborasi di bidang jasa :
+                  </p>
+                  <ul className="space-y-1.5 text-sm sm:text-base text-slate-200">
+                    <li className="flex items-start gap-2.5">
+                      <span className="font-bold text-[#E5BE5E]">-</span>
+                      <span>Sertifikasi &amp; Re-Sertifikasi</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="font-bold text-[#E5BE5E]">-</span>
+                      <span>Inspeksi &amp; Asessment Mekanikal &amp; Elektrikal</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="font-bold text-[#E5BE5E]">-</span>
+                      <span>Welding Inspector &amp; NDT</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="font-bold text-[#E5BE5E]">-</span>
+                      <span>Service/Maintenance</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="font-bold text-[#E5BE5E]">-</span>
+                      <span>Instalasi Mekanikal &amp; Elektrikal</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="font-bold text-[#E5BE5E]">-</span>
+                      <span>Technical &amp; Manpower</span>
+                    </li>
+                  </ul>
+                </div>
 
                 {/* Morphing Hero CTA + Secondary Action */}
                 <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -147,7 +171,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     <div className="relative h-full w-full overflow-hidden rounded">
                       <img
                         src={heroUploadedImage}
-                        alt="Pratinjau gambar utama PT Energi Lintang Kalima"
+                        alt="Pratinjau gambar utama PT ENERGI LINTANG KALIMA"
                         className="h-full w-full object-cover"
                       />
                       <button
@@ -163,7 +187,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     <div className="relative h-full w-full overflow-hidden rounded">
                       <img
                         src="/images/home/elink6.jpeg"
-                        alt="Operasional proyek dan konstruksi PT Energi Lintang Kalima (ELINK)"
+                        alt="Operasional proyek dan konstruksi PT ENERGI LINTANG KALIMA (ELINK)"
                         referrerPolicy="no-referrer"
                         onError={() => setHeroStaticError(true)}
                         className="h-full w-full object-cover"
@@ -221,7 +245,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     />
                     <HomePhotoSlot
                       src="/images/home/elink2.png"
-                      alt="Inspeksi panel elektrikal oleh tim engineer PT Energi Lintang Kalima (ELINK)"
+                      alt="Inspeksi panel elektrikal oleh tim engineer PT ENERGI LINTANG KALIMA (ELINK)"
                       recommendedSize="1200 x 900 px"
                       aspectLabel="4:3 Editorial Split"
                       className="relative h-full w-full rounded border border-[#07172E]/15 shadow-xl"
@@ -239,21 +263,20 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   className="lg:col-span-6 flex flex-col justify-center space-y-6"
                 >
                   <div className="text-xs font-semibold tracking-wider text-[#B8841E]">
-                    Profil Singkat Perusahaan · PT Energi Lintang Kalima
+                    Profil Singkat Perusahaan · PT ENERGI LINTANG KALIMA
                   </div>
 
                   <h2
                     className="font-display font-bold tracking-tight text-[#07172E] leading-[1.15]"
                     style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)', textWrap: 'balance' }}
                   >
-                    Standar Rekayasa Terintegrasi dari Konsultasi hingga Sertifikasi Laik Operasi
+                    Standarisasi dan Terintegrasi, dari Konsultasi hingga Berkolaborasi
                   </h2>
 
                   <p className="text-base leading-relaxed text-[#0D2546]/90">
-                    Berbasis di Bekasi, Jawa Barat, ELINK hadir sebagai solusi menyeluruh bagi industri
-                    manufaktur, pembangkitan energi, pergudangan, dan gedung komersial. Setiap proyek
-                    dijalankan dengan prinsip keselamatan 3S (Sebelum, Sesaat, dan Sesudah) untuk
-                    menjamin ketepatan waktu dan nol insiden.
+                    Berbasis di Bekasi Jawa Barat, ELINK hadir sebagai solusi menyeluruh untuk
+                    bekerjasama serta berkolaborasi di berbagai bidang usaha industri, manufaktur,
+                    pembangkit energi, konstruksi, pergudangan, gedung komersil dan lain - lain.
                   </p>
 
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-y border-[#C8962E]/35 py-4 text-sm font-medium text-[#0D2546]">
@@ -368,7 +391,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   <div className="relative h-full min-h-[280px] aspect-[3/4] lg:aspect-auto overflow-hidden rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-1.5 shadow-xl">
                     <img
                       src="/images/home/elink3.jpeg"
-                      alt="Tim fabrikasi dan pengelasan PT Energi Lintang Kalima (ELINK)"
+                      alt="Tim fabrikasi dan pengelasan PT ENERGI LINTANG KALIMA (ELINK)"
                       referrerPolicy="no-referrer"
                       className="h-full w-full rounded object-cover object-top"
                     />
@@ -387,7 +410,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   </h2>
                   <p className="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
                     Diskusikan kebutuhan sertifikasi K3, inspeksi mekanikal-elektrikal, pengujian NDT,
-                    atau instalasi sistem energi bersama tim teknis PT Energi Lintang Kalima.
+                    atau instalasi sistem energi bersama tim teknis PT ENERGI LINTANG KALIMA.
                   </p>
                   <div className="pt-2">
                     <a

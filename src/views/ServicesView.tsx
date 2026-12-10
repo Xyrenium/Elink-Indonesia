@@ -61,58 +61,6 @@ export function ServicesView({
 
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-[#F6F8FB] text-[#07172E]">
-      {/* Dark Blue Architectural Services Header */}
-      <section className="relative bg-[#07172E] border-b border-[#C8962E]/40 py-12 sm:py-16 text-white">
-        <div className="pointer-events-none absolute inset-0 architectural-grid-dark opacity-60" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-semibold tracking-wider text-[#E5BE5E]">
-            Katalog Layanan Teknik · {COMPANY_INFO.name}
-          </div>
-          <h1
-            className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white"
-            style={{ textWrap: 'balance' }}
-          >
-            Solusi Rekayasa, Inspeksi, Sertifikasi &amp; Manpower Terpadu
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Pilih kategori layanan di bawah untuk melihat spesifikasi standar, metode pengujian,
-            serta dokumen resmi yang diterbitkan bagi fasilitas industri Anda.
-          </p>
-
-          {/* Interactive Category Filter Bar */}
-          <div className="mt-8 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onFocusService(null)}
-              className={`rounded border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                focusedService === null
-                  ? 'border-[#F0CE75] gold-gradient-bg text-[#07172E]'
-                  : 'border-[#C8962E]/35 bg-[#0D2546] text-slate-200 hover:border-[#E5BE5E]'
-              }`}
-            >
-              Semua Kategori (06)
-            </button>
-            {SERVICES.map((service) => {
-              const isSelected = focusedService === service.id;
-              return (
-                <button
-                  key={service.id}
-                  type="button"
-                  onClick={() => onFocusService(service.id)}
-                  className={`rounded border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'border-[#F0CE75] gold-gradient-bg text-[#07172E]'
-                      : 'border-[#C8962E]/35 bg-[#0D2546] text-slate-200 hover:border-[#E5BE5E]'
-                  }`}
-                >
-                  {service.index}. {service.menuLabel}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Luxury Dark-Blue & Gold-Trimmed Service Cards Grid */}
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -162,7 +110,7 @@ export function ServicesView({
                             {group.groupTitle}
                           </div>
                           <ul className="space-y-1.5">
-                            {group.items.slice(0, 5).map((item) => (
+                            {group.items.map((item) => (
                               <li
                                 key={item}
                                 className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed"
@@ -190,7 +138,7 @@ export function ServicesView({
 
                     <a
                       href={`${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(
-                        `Halo PT Energi Lintang Kalima (ELINK), saya ingin konsultasi mengenai layanan ${service.title}.`
+                        `Halo PT ENERGI LINTANG KALIMA (ELINK), saya ingin konsultasi mengenai layanan ${service.title}.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

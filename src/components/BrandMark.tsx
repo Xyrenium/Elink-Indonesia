@@ -12,7 +12,7 @@ export function BrandMark({ onClick }: BrandMarkProps) {
       type="button"
       onClick={onClick}
       className="flex items-center gap-3 whitespace-nowrap shrink-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5BE5E] rounded-sm cursor-pointer group"
-      aria-label="ELINK - PT. Energi Lintang Kalima Beranda"
+      aria-label="ELINK - PT. ENERGI LINTANG KALIMA Beranda"
     >
       {!imgError ? (
         <img
@@ -20,7 +20,7 @@ export function BrandMark({ onClick }: BrandMarkProps) {
           alt="Logo ELINK"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="h-11 w-11 sm:h-12 sm:w-12 object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+          className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 object-contain shrink-0 [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.65))_drop-shadow(0_0_8px_rgba(255,255,255,0.38))] transition-transform duration-200 group-hover:scale-[1.03]"
         />
       ) : (
         <span className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#C8962E]/70 bg-[#0D2546] shadow-[0_0_16px_rgba(200,150,46,0.18)] transition-colors group-hover:border-[#F0CE75]">
@@ -56,7 +56,7 @@ export function BrandMark({ onClick }: BrandMarkProps) {
           ELINK
         </span>
         <span className="mt-1 text-[10px] sm:text-[11px] font-medium tracking-wide text-[#E5BE5E] leading-none whitespace-nowrap shrink-0">
-          PT. Energi Lintang Kalima
+          PT. ENERGI LINTANG KALIMA
         </span>
       </span>
     </button>

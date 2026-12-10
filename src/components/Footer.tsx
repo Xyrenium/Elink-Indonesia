@@ -13,13 +13,13 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="relative z-10 border-t border-[#C8962E]/40 bg-[#051021] pb-20 md:pb-8 pt-10 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <BrandMark onClick={() => onNavigate('beranda')} />
           </div>
-          <p className="max-w-md text-xs leading-relaxed text-slate-400">
-            Consultant · Certification · Inspection · Service · Installer · Welding Inspector &amp;
-            NDT · Technical &amp; Manpower.
+          <p className="text-[11px] xl:text-xs leading-relaxed text-slate-400 md:whitespace-nowrap">
+            Consultant - Certification - Inspection &amp; Asessment - Service &amp; Installer -
+            Welding Inspector &amp; NDT - Technical &amp; Manpower
           </p>
         </div>
 

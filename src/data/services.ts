@@ -21,6 +21,8 @@ export interface ServiceItem {
   description: string;
   subGroups?: ServiceSubGroup[];
   standards: string[];
+  showStandards?: boolean;
+  deliverablesTitle?: string;
   deliverables: string[];
   methodology: string[];
 }
@@ -30,21 +32,21 @@ export const SERVICES: ServiceItem[] = [
     id: 'sertifikasi',
     index: '01',
     menuLabel: 'Sertifikasi dan re-sertifikasi',
-    title: 'Sertifikasi dan Re-Sertifikasi',
-    shortSummary:
-      'Pengurusan perizinan dan perpanjangan kelayakan operasi fasilitas, instalasi ketenagalistrikan, alat berat, dan konstruksi.',
-    highlights: ['K3', 'SILO / SIA', 'SLO', 'SLF', 'RKK / SKK'],
+    title: 'Sertifikasi & Re-Sertifikasi',
+    shortSummary: 'Pengurusan perizinan berbagai bidang.',
+    highlights: ['K3', 'SIA / SILO', 'SIO', 'SLO', 'SLF', 'RKK / SKK'],
     description:
       'Pendampingan end-to-end mulai dari audit kesiapan dokumen, pemeriksaan teknis lapangan, pengujian riksa uji bersama instansi berwenang, hingga penerbitan sertifikat baru maupun re-sertifikasi berkala untuk memastikan kepatuhan penuh terhadap regulasi nasional.',
     subGroups: [
       {
-        groupTitle: 'Ruang Lingkup Sertifikasi Resmi',
+        groupTitle: 'Ruang Lingkup',
         items: [
-          'K3 (Keselamatan dan Kesehatan Kerja — Pesawat Uap, Bejana Tekan, Angkat-Angkut, Listrik & Penanggulangan Kebakaran)',
-          'SILO / SIA (Surat Izin Layak Operasi & Surat Izin Alat untuk Crane, Forklift, Genset, Boiler, dan Lift)',
-          'SLO (Sertifikat Laik Operasi Instalasi Pemanfaatan & Pembangkitan Tenaga Listrik)',
-          'SLF (Sertifikat Laik Fungsi Bangunan Gedung Industri & Komersial)',
-          'RKK / SKK (Rencana Keselamatan Konstruksi & Sertifikat Kompetensi Kerja)',
+          'K3 (Keselamatan dan Kesehatan Kerja)',
+          'SIA / SILO (Surat Izin Alat / Surat Izin Laik Operasi)',
+          'SIO / Lisensi Operator (Surat Izin Operator)',
+          'SLO (Sertifikat Laik Operasi)',
+          'SLF (Sertifikat Laik Fungsi)',
+          'RKK / SKK (Rekomendasi Keselamatan Kebakaran / Sertifikat Keselamatan Kebakaran)',
         ],
       },
     ],
@@ -70,28 +72,20 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'inspeksi',
     index: '02',
-    menuLabel: 'Inspeksi',
-    title: 'Inspeksi Mekanikal & Elektrikal',
+    menuLabel: 'Inspeksi dan asessment',
+    title: 'Inspeksi dan Asessment',
     shortSummary:
-      'Pemeriksaan kondisi fisik, performa termal, integritas struktur, dan keandalan proteksi sistem mekanikal maupun elektrikal pabrik.',
-    highlights: ['Mekanikal', 'Elektrikal', 'Thermography', 'Grounding Audit'],
+      'Pemeriksaan, penilaian, uji fungsi kondisi fisik, performa termal, integritas struktur, uji fungsi dan keandalan proteksi sistem mekanikal maupun elektrikal.',
+    highlights: ['Visual Check', 'Alat Ukur Valid', 'Uji Fungsi', 'Uji Pembebanan'],
     description:
       'Layanan inspeksi teknis komprehensif untuk mendeteksi anomali dini sebelum terjadi kegagalan peralatan, mengoptimalkan umur aset produksi, serta menjamin keamanan operasional seluruh infrastruktur mekanikal dan kelistrikan bertegangan menengah hingga rendah.',
     subGroups: [
       {
-        groupTitle: 'Inspeksi Mekanikal',
+        groupTitle: 'Inspeksi & Asessment Mekanikal - Elektrikal',
         items: [
-          'Pemeriksaan integritas bejana tekan, perpipaan proses, dan sistem perpompaan',
-          'Inspeksi sistem proteksi kebakaran (Hydrant, Sprinkler, Jockey & Main Pump)',
-          'Evaluasi vibrasi, alignment poros, dan kinerja unit pembangkit / Genset',
-        ],
-      },
-      {
-        groupTitle: 'Inspeksi Elektrikal',
-        items: [
-          'Inspeksi transformator daya, cubicle TM/TR, dan panel distribusi utama',
-          'Pengukuran tahanan isolasi (Megger), tahanan pentanahan (Grounding), dan kualitas daya',
-          'Infrared Thermography scanning untuk deteksi titik panas (hotspot) koneksi',
+          'Pemeriksaan secara visual',
+          'Penilaian secara aktual dengan menggunakan alat ukur untuk mengetahui hasil yang valid',
+          'Uji Fungsi dan Uji pembebanan untuk mengetahui kualitas alat',
         ],
       },
     ],
@@ -111,7 +105,7 @@ export const SERVICES: ServiceItem[] = [
       'Visual & dimensional check sesuai spesifikasi pabrikan',
       'Pengukuran presisi menggunakan instrumen terkalibrasi',
       'Analisis tren degradasi komponen dan evaluasi risiko keselamatan',
-      'Presentasi temuan teknis bersama tim Engineering & HSE klien',
+      'Pembuatan Laporan Hasil Pemeriksaan dan Pengujian (LHPP)',
     ],
   },
   {
@@ -120,10 +114,10 @@ export const SERVICES: ServiceItem[] = [
     menuLabel: 'Welding inspektor dan ndt',
     title: 'Welding Inspector dan NDT',
     shortSummary:
-      'Pengawasan kualitas pengelasan struktur, tangki, dan pipa bertekanan dengan metode Non-Destructive Testing tersertifikasi.',
+      'Pengawasan dan pemeriksaan serta pengujian hasil dari pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh inspector ASNT level II',
     highlights: ['VT', 'MT', 'PT', 'UT', 'RT / RI'],
     description:
-      'Menjamin integritas sambungan las tanpa merusak material komponen melalui pengawasan Welding Inspector tersertifikasi dan pengujian NDT presisi untuk sektor manufaktur, energi, fabrikasi baja, maupun jaringan pipa industri.',
+      'Mengawasi dan menjamin hasil dari proses pengelasan sesuai dengan standar melalui pengawasan Welding Inspector yang bersertifikasi. Serta melakukan asessment dan pengujian hasil pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh ASNT Level II untuk sektor manufaktur, fabrikasi, konstruksi, maupun jaringan pipa industri.',
     subGroups: [
       {
         groupTitle: 'Metode Pengujian Non-Destructive Testing (NDT)',
@@ -164,7 +158,7 @@ export const SERVICES: ServiceItem[] = [
       'Pekerjaan instalasi baru, retrofit, commissioning, dan perawatan berkala sistem energi, proteksi petir, serta panel distribusi.',
     highlights: ['Genset & Hydrant', 'PLTS', 'Trafo & Cubical', 'Panel Listrik & MCFA'],
     description:
-      'Eksekusi instalasi dan pemeliharaan terpadu yang memadukan presisi rekayasa, keselamatan kerja 3S, serta jaminan keandalan sistem energi cadangan, energi surya, proteksi kebakaran, hingga infrastruktur gardu dan panel listrik industri.',
+      'Eksekusi instalasi dan pemeliharaan terpadu yang presisi serta menerapkan sistem kerja 3S (sebelum, sesaat dan sesudah) untuk keandalan sistem energi cadangan, energi surya, proteksi kebakaran di dalam infrastruktur untuk mendapatkan hasil yang sesuai dengan standar.',
     subGroups: [
       {
         groupTitle: 'Divisi Mekanikal',
@@ -213,20 +207,21 @@ export const SERVICES: ServiceItem[] = [
       'Penyediaan dan pengurusan lisensi operator serta tenaga ahli teknik industri bersertifikat resmi Kemnaker RI.',
     highlights: ['SIO Operator', 'Lisensi K3', 'Teknisi Bersertifikat', 'Site Support'],
     description:
-      'Memastikan setiap alat berat, instalasi berisiko tinggi, dan lini operasi fasilitas Anda ditangani oleh personel yang memiliki Surat Izin Operator (SIO) dan lisensi teknis yang sah sesuai peraturan perundang-undangan keselamatan kerja.',
+      'Penyediaan dan pengurusan SIO atau Lisensi Operator serta Teknisi Ahli yang bersertifikat resmi.',
     subGroups: [
       {
         groupTitle: 'Layanan Tenaga Teknis & Lisensi Operator',
         items: [
-          'Pengurusan dan perpanjangan SIO (Surat Izin Operator) Forklift, Overhead Crane, Mobile Crane, Boiler, dan Genset',
+          'Pengurusan baru dan perpanjangan SIO / Lisensi Operator maupun Teknisi',
           'Penempatan teknisi mekanikal, elektrikal, dan pengawas K3 lapangan untuk proyek maupun operasional pabrik',
           'Verifikasi kompetensi personel teknik serta pembekalan prosedur kerja aman (JSA & Permit to Work)',
         ],
       },
     ],
+    showStandards: true,
     standards: [
-      'Permenaker No. 8 Tahun 2020 (Pesawat Angkat & Pesawat Angkut)',
-      'Permenaker No. 38 Tahun 2016 (Pesawat Tenaga dan Produksi)',
+      'Undang Undang No. 1 Tahun 1970 (tentang Keselamatan Kerja)',
+      'Permenaker disesuaikan dengan klasifikasi bidang yang akan diambil',
       'Standar Kompetensi Kerja Nasional Indonesia (SKKNI)',
     ],
     deliverables: [
@@ -249,14 +244,14 @@ export const SERVICES: ServiceItem[] = [
       'Sesi konsultasi gratis perencanaan, troubleshooting, efisiensi energi, dan kepatuhan regulasi sistem mekanikal & elektrikal.',
     highlights: ['Free Konsul', 'Mekanikal', 'Elektrikal', 'Audit Kepatuhan'],
     description:
-      'Tim engineer senior PT Energi Lintang Kalima menyediakan sesi konsultasi teknis gratis untuk membantu perusahaan Anda merumuskan solusi paling efisien, aman, dan tepat anggaran dalam menangani kendala mekanikal, kelistrikan, maupun kebutuhan sertifikasi industri.',
+      'Kami PT. ENERGI LINTANG KALIMA menyediakan sesi konsultasi gratis untuk membantu perusahaan anda mencari solusi yang paling efisien, aman dan tepat anggaran.',
     subGroups: [
       {
         groupTitle: 'Fokus Konsultasi Gratis Mekanikal & Elektrikal',
         items: [
-          'Free Konsul Mekanikal — Analisis kegagalan sistem perpipaan, kapasitas pompa hydrant, sinkronisasi genset, dan efisiensi PLTS',
-          'Free Konsul Elektrikal — Evaluasi kapasitas trafo, harmonisa daya, proteksi hubung singkat, sistem pentanahan, dan penangkal petir',
-          'Pemetaan kebutuhan perizinan K3, SILO/SIA, SLO, dan SLF sebelum inspeksi atau ekspansi pabrik',
+          'Free Konsul Mekanikal & Elektrikal',
+          'Free Konsul NDT',
+          'Pemetaan kebutuhan perizinan K3, SIA/SILO, SIO / Lisensi Operator, SLO, SLF, RKK / SKK Damkar',
         ],
       },
     ],
@@ -264,10 +259,13 @@ export const SERVICES: ServiceItem[] = [
       'Best Practice Engineering & Audit Energi Industri',
       'Kepatuhan Regulasi Kemnaker, ESDM & PUPR Indonesia',
     ],
+    deliverablesTitle: 'Free konsultasi gratis untuk kebutuhan :',
     deliverables: [
-      'Ringkasan Rekomendasi Teknis & Opsi Solusi Rekayasa',
-      'Estimasi Ruang Lingkup Pekerjaan, Waktu Pelaksanaan & Anggaran',
-      'Checklist Kesiapan Dokumen Audit atau Sertifikasi',
+      '01. Sertifikasi & Re-Sertifikasi',
+      '02. Inspeksi & Asessment',
+      '03. Welding Inspector & NDT',
+      '04. Servis & Installer',
+      '05. Teknikal & Manpower',
     ],
     methodology: [
       'Diskusi awal kebutuhan dan kendala teknis via WhatsApp atau pertemuan langsung',

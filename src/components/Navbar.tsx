@@ -26,7 +26,7 @@ const ABOUT_SUBMENUS: { id: AboutSection; label: string; desc: string }[] = [
   {
     id: 'profil',
     label: 'Profil Perusahaan',
-    desc: 'Kapabilitas teknik dan legalitas resmi PT Energi Lintang Kalima',
+    desc: 'Kapabilitas teknik dan legalitas resmi PT ENERGI LINTANG KALIMA',
   },
   {
     id: 'visi-misi',

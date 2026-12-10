@@ -16,11 +16,11 @@ export function ContactView() {
             className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white"
             style={{ textWrap: 'balance' }}
           >
-            Konsultasi Teknis &amp; Penjadwalan Survei Lapangan
+            Konsultasi, Penjadwalan Survei Lapangan dan Quotation
           </h1>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Terhubung langsung dengan tim engineer ELINK melalui kantor pusat kami di Bekasi,
-            saluran WhatsApp resmi, atau korespondensi email korporasi.
+            Anda akan terhubung langsung dengan tim kami ELINK melalui kantor kami di Bekasi,
+            saluran WhatsApp resmi atau melalui korespondensi email korporasi.
           </p>
         </div>
       </section>
@@ -42,7 +42,7 @@ export function ContactView() {
                 <span className="pointer-events-none absolute bottom-3.5 right-3.5 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
                 <img
                   src="/images/home/elink4.jpeg"
-                  alt="Inspeksi alat berat oleh tim engineer PT Energi Lintang Kalima (ELINK)"
+                  alt="Inspeksi alat berat oleh tim engineer PT ENERGI LINTANG KALIMA (ELINK)"
                   referrerPolicy="no-referrer"
                   className="h-full w-full rounded object-cover"
                 />

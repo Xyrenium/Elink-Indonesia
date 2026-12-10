@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
-  CheckCircle2,
   FileCheck2,
   MessageCircle,
   ShieldCheck,
@@ -32,7 +31,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
   }, [service, onClose]);
 
   const buildWhatsappHref = (title: string) => {
-    const text = `Halo PT Energi Lintang Kalima (ELINK), saya ingin berkonsultasi mengenai layanan "${title}". Mohon informasi teknis dan jadwal survei/penawaran.`;
+    const text = `Halo PT ENERGI LINTANG KALIMA (ELINK), saya ingin berkonsultasi mengenai layanan "${title}". Mohon informasi teknis dan jadwal survei/penawaran.`;
     return `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
   };
 
@@ -90,68 +89,63 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
                 {service.description}
               </p>
 
-              {/* Sub-Groups Scope */}
-              {service.subGroups && service.subGroups.length > 0 && (
-                <div className="space-y-4">
-                  {service.subGroups.map((group) => (
-                    <div
-                      key={group.groupTitle}
-                      className="rounded border border-[#C8962E]/30 bg-[#0D2546]/70 p-4 sm:p-5"
-                    >
-                      <h4 className="font-display text-sm font-semibold text-[#F0CE75]">
-                        {group.groupTitle}
-                      </h4>
-                      <ul className="mt-3 space-y-2.5">
-                        {group.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2.5 text-sm text-slate-200 leading-relaxed"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E5BE5E]" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+              {/* Standards (when enabled) & Deliverables */}
+              <div
+                className={
+                  service.showStandards
+                    ? 'grid grid-cols-1 gap-4 md:grid-cols-2'
+                    : ''
+                }
+              >
+                {service.showStandards && (
+                  <div className="rounded border border-[#C8962E]/25 bg-[#0A1E3B] p-4 sm:p-5">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#F0CE75]">
+                      <ShieldCheck className="h-4 w-4 shrink-0" />
+                      <span>Standar &amp; Regulasi Acuan</span>
                     </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Standards & Deliverables Split */}
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="rounded border border-[#C8962E]/25 bg-[#0A1E3B] p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[#F0CE75]">
-                    <ShieldCheck className="h-4 w-4 shrink-0" />
-                    <span>Standar &amp; Regulasi Acuan</span>
+                    <ul className="mt-3 space-y-2">
+                      {service.standards.map((std) => (
+                        <li
+                          key={std}
+                          className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-2"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C8962E] shrink-0" />
+                          <span>{std}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="mt-3 space-y-2">
-                    {service.standards.map((std) => (
-                      <li
-                        key={std}
-                        className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-2"
-                      >
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C8962E] shrink-0" />
-                        <span>{std}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                )}
 
                 <div className="rounded border border-[#C8962E]/25 bg-[#0A1E3B] p-4 sm:p-5">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#F0CE75]">
                     <FileCheck2 className="h-4 w-4 shrink-0" />
-                    <span>Deliverables &amp; Output</span>
+                    <span>{service.deliverablesTitle ?? 'Deliverables & Output'}</span>
                   </div>
                   <ul className="mt-3 space-y-2">
-                    {service.deliverables.map((del) => (
-                      <li
-                        key={del}
-                        className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-2"
-                      >
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C8962E] shrink-0" />
-                        <span>{del}</span>
-                      </li>
-                    ))}
+                    {service.deliverables.map((del) => {
+                      const numbered = del.match(/^(\d{2}\.)\s+(.*)$/);
+                      return (
+                        <li
+                          key={del}
+                          className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-2"
+                        >
+                          {numbered ? (
+                            <>
+                              <span className="font-mono text-xs font-semibold text-[#E5BE5E] tabular-nums shrink-0 mt-0.5">
+                                {numbered[1]}
+                              </span>
+                              <span>{numbered[2]}</span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C8962E] shrink-0" />
+                              <span>{del}</span>
+                            </>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
@@ -180,7 +174,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             {/* Modal Footer Action */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-[#C8962E]/25 bg-[#0D2546] px-5 py-4 sm:px-7 shrink-0">
               <div className="text-xs text-slate-300">
-                Butuh jadwal survei atau penawaran resmi? Hubungi tim engineer kami.
+                Butuh jadwal survei atau penawaran resmi? Hubungi tim service kami.
               </div>
               <div className="flex items-center gap-3">
                 <button
