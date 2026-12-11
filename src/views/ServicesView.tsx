@@ -130,19 +130,17 @@ export function ServicesView({
                       </div>
                     </div>
 
-                    <h2 className="mt-5 font-display text-xl font-bold text-white">
+                    <h2 className="mt-5 font-display text-xl font-bold leading-snug text-white">
                       {service.id === 'servis-installer' ? (
                         isEn ? (
                           <>
-                            Service &amp; Installer
-                            <br />
-                            Mechanical - Electrical
+                            <span className="block">Service &amp; Installer</span>
+                            <span className="block">Mechanical - Electrical</span>
                           </>
                         ) : (
                           <>
-                            Servis &amp; Installer
-                            <br />
-                            Mekanikal - Elektrikal
+                            <span className="block">Servis &amp; Installer</span>
+                            <span className="block">Mekanikal - Elektrikal</span>
                           </>
                         )
                       ) : (

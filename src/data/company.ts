@@ -72,7 +72,7 @@ export const LEGAL_RECORDS_EN: LegalRecord[] = [
 export const COMPANY_DISCIPLINES = [
   'Consultant',
   'Certification',
-  'Inspection & Asessment',
+  'Inspection & Assessment',
   'Service & Installer',
   'Welding Inspector & NDT',
   'Technical & Manpower',

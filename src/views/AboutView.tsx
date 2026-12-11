@@ -162,7 +162,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                     <>
                       Kami berdedikasi untuk menghadirkan layanan dan solusi terbaik di bidang{' '}
                       <strong className="font-semibold text-[#07172E]">
-                        Consultant, Certification, Inspection &amp; Asessment, Service &amp;
+                        Consultant, Certification, Inspection &amp; Assessment, Service &amp;
                         Installer, Welding Inspector &amp; NDT, serta Technical &amp; Manpower
                       </strong>
                       .

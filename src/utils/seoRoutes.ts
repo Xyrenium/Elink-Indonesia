@@ -22,7 +22,7 @@ const ABOUT_SLUG_EN: Record<AboutSection, string> = {
 
 const SERVICE_SLUG_ID: Record<ServiceCategoryId, string> = {
   sertifikasi: '/layanan/sertifikasi-re-sertifikasi',
-  inspeksi: '/layanan/inspeksi-asessment',
+  inspeksi: '/layanan/inspeksi-assessment',
   'welding-ndt': '/layanan/welding-inspector-ndt',
   'servis-installer': '/layanan/servis-installer',
   manpower: '/layanan/teknikal-manpower',
@@ -119,6 +119,8 @@ export function parseRoutePath(pathname: string): {
   }
 
   if (
+    clean === '/layanan/inspeksi-assessment' ||
+    clean === '/layanan/inspeksi-assesment' ||
     clean === '/layanan/inspeksi-asessment' ||
     clean === '/layanan/inspeksi' ||
     clean === '/services/inspection-assessment'

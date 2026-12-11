@@ -101,15 +101,15 @@
 
   <!-- Service 02 -->
   <url>
-    <loc>https://elinkindonesia.com/layanan/inspeksi-asessment</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/inspeksi-asessment"/>
+    <loc>https://elinkindonesia.com/layanan/inspeksi-assessment</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/inspeksi-assessment"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/inspection-assessment"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://elinkindonesia.com/en/services/inspection-assessment</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/inspeksi-asessment"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/inspeksi-assessment"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/inspection-assessment"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

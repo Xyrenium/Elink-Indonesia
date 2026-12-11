@@ -67,7 +67,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
       ]
     : [
         'Sertifikasi & Re-Sertifikasi',
-        'Inspeksi & Asessment Mekanikal & Elektrikal',
+        'Inspeksi & Assessment Mekanikal & Elektrikal',
         'Welding Inspector & NDT',
         'Service/Maintenance',
         'Instalasi Mekanikal & Elektrikal',

@@ -23,7 +23,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <p className="text-[11px] xl:text-xs leading-relaxed text-slate-400 md:whitespace-nowrap">
             {lang === 'en'
               ? 'Consultant - Certification - Inspection & Assessment - Service & Installer - Welding Inspector & NDT - Technical & Manpower'
-              : 'Consultant - Certification - Inspection & Asessment - Service & Installer - Welding Inspector & NDT - Technical & Manpower'}
+              : 'Consultant - Certification - Inspection & Assessment - Service & Installer - Welding Inspector & NDT - Technical & Manpower'}
           </p>
         </div>
 

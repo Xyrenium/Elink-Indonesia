@@ -74,8 +74,8 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'inspeksi',
     index: '02',
-    menuLabel: 'Inspeksi dan asessment',
-    title: 'Inspeksi & Asessment',
+    menuLabel: 'Inspeksi dan assessment',
+    title: 'Inspeksi & Assessment',
     shortSummary:
       'Pemeriksaan, penilaian, uji fungsi kondisi fisik, performa termal, integritas struktur, uji fungsi dan keandalan proteksi sistem mekanikal maupun elektrikal.',
     highlights: ['Visual Check', 'Alat Ukur Valid', 'Uji Fungsi', 'Uji Pembebanan'],
@@ -83,7 +83,7 @@ export const SERVICES: ServiceItem[] = [
       'Layanan inspeksi teknis komprehensif untuk mendeteksi anomali dini sebelum terjadi kegagalan peralatan, mengoptimalkan umur aset produksi, serta menjamin keamanan operasional seluruh infrastruktur mekanikal dan kelistrikan bertegangan menengah hingga rendah.',
     subGroups: [
       {
-        groupTitle: 'Inspeksi & Asessment Mekanikal - Elektrikal',
+        groupTitle: 'Inspeksi & Assessment Mekanikal - Elektrikal',
         items: [
           'Pemeriksaan secara visual',
           'Penilaian secara aktual dengan menggunakan alat ukur untuk mengetahui hasil yang valid',
@@ -119,7 +119,7 @@ export const SERVICES: ServiceItem[] = [
       'Pengawasan dan pemeriksaan serta pengujian hasil dari pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh inspector ASNT level II',
     highlights: ['VT', 'MT', 'PT', 'UT', 'RT / RI'],
     description:
-      'Mengawasi dan menjamin hasil dari proses pengelasan sesuai dengan standar melalui pengawasan Welding Inspector yang bersertifikasi. Serta melakukan asessment dan pengujian hasil pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh ASNT Level II untuk sektor manufaktur, fabrikasi, konstruksi, maupun jaringan pipa industri.',
+      'Mengawasi dan menjamin hasil dari proses pengelasan sesuai dengan standar melalui pengawasan Welding Inspector yang bersertifikasi. Serta melakukan assessment dan pengujian hasil pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh ASNT Level II untuk sektor manufaktur, fabrikasi, konstruksi, maupun jaringan pipa industri.',
     subGroups: [
       {
         groupTitle: 'Metode Pengujian Non-Destructive Testing (NDT)',
@@ -264,7 +264,7 @@ export const SERVICES: ServiceItem[] = [
     deliverablesTitle: 'Free konsultasi gratis untuk kebutuhan :',
     deliverables: [
       '01. Sertifikasi & Re-Sertifikasi',
-      '02. Inspeksi & Asessment',
+      '02. Inspeksi & Assessment',
       '03. Welding Inspector & NDT',
       '04. Servis & Installer',
       '05. Teknikal & Manpower',

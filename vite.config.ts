@@ -166,18 +166,18 @@ export default defineConfig(() => {
               ogImage: '/images/home/elink8.jpeg',
             },
             {
-              route: '/layanan/inspeksi-asessment',
-              altId: '/layanan/inspeksi-asessment',
+              route: '/layanan/inspeksi-assessment',
+              altId: '/layanan/inspeksi-assessment',
               altEn: '/en/services/inspection-assessment',
               lang: 'id',
-              title: 'Inspeksi & Asessment | ELINK Indonesia',
+              title: 'Inspeksi & Assessment | ELINK Indonesia',
               description:
                 'Pemeriksaan visual, pengukuran terkalibrasi, uji fungsi dan uji pembebanan mekanikal elektrikal oleh PT. ENERGI LINTANG KALIMA (ELINK).',
               ogImage: '/images/home/elink8.jpeg',
             },
             {
               route: '/en/services/inspection-assessment',
-              altId: '/layanan/inspeksi-asessment',
+              altId: '/layanan/inspeksi-assessment',
               altEn: '/en/services/inspection-assessment',
               lang: 'en',
               title: 'Inspection & Assessment | ELINK Engineering',
