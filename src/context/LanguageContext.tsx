@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { parseRoutePath } from '../utils/seoRoutes';
 
 export type Language = 'id' | 'en';
 
@@ -15,6 +16,8 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'id';
+    const { explicitLang } = parseRoutePath(window.location.pathname);
+    if (explicitLang) return explicitLang;
     const saved = window.localStorage.getItem(STORAGE_KEY);
     return saved === 'en' ? 'en' : 'id';
   });

@@ -50,7 +50,13 @@ export function ContactView() {
                 <span className="pointer-events-none absolute bottom-3.5 right-3.5 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
                 <img
                   src="/images/home/elink4.jpeg"
-                  alt="Inspeksi alat berat oleh tim engineer PT. ENERGI LINTANG KALIMA (ELINK)"
+                  alt={
+                    isEn
+                      ? 'Heavy equipment field inspection and SIA SILO certification by PT. ENERGI LINTANG KALIMA (ELINK)'
+                      : 'Inspeksi alat berat dan sertifikasi SIA SILO oleh tim engineer PT. ENERGI LINTANG KALIMA (ELINK)'
+                  }
+                  decoding="async"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   className="h-full w-full rounded object-cover"
                 />
@@ -129,7 +135,7 @@ export function ContactView() {
                   <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
                     {isEn ? 'Corporate Email' : 'Email Korporasi'}
                   </div>
-                  <p className="mt-2 font-mono text-base sm:text-lg font-semibold text-white break-all">
+                  <p className="mt-2 font-sans text-[15px] sm:text-base lg:text-[14px] xl:text-[17px] font-semibold tracking-tight text-white whitespace-nowrap">
                     {COMPANY_INFO.email}
                   </p>
                 </div>

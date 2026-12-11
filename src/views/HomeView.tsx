@@ -93,9 +93,16 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
           >
             <HomePhotoSlot
               src="/images/home/hero-bg.jpg"
-              alt="Fasilitas Pembangkit Energi dan Infrastruktur Industri PT. ENERGI LINTANG KALIMA"
+              alt={
+                isEn
+                  ? 'Industrial power generation and engineering infrastructure of PT. ENERGI LINTANG KALIMA (ELINK)'
+                  : 'Fasilitas pembangkit energi dan infrastruktur industri PT. ENERGI LINTANG KALIMA (ELINK)'
+              }
               recommendedSize="1920 x 1080 px"
               aspectLabel="16:9 Full-Bleed"
+              loading="eager"
+              decoding="async"
+              fetchPriority="low"
               className="h-full w-full bg-transparent"
               imgClassName="h-full w-full object-cover"
               overlayClassName="absolute inset-0 bg-gradient-to-r from-[#07172E] via-[#07172E]/70 to-transparent"
@@ -197,7 +204,13 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     <div className="relative h-full w-full overflow-hidden rounded">
                       <img
                         src="/images/home/elink6.jpeg"
-                        alt="Operasional proyek dan konstruksi PT. ENERGI LINTANG KALIMA (ELINK)"
+                        alt={
+                          isEn
+                            ? 'Mechanical, electrical, and industrial project operations by PT. ENERGI LINTANG KALIMA (ELINK)'
+                            : 'Operasional proyek mekanikal elektrikal dan konstruksi PT. ENERGI LINTANG KALIMA (ELINK)'
+                        }
+                        decoding="async"
+                        fetchPriority="high"
                         referrerPolicy="no-referrer"
                         onError={() => setHeroStaticError(true)}
                         className="h-full w-full object-cover"
@@ -255,9 +268,15 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     />
                     <HomePhotoSlot
                       src="/images/home/elink2.jpeg"
-                      alt="Layanan inspeksi, konsultasi, dan pengujian teknik PT. ENERGI LINTANG KALIMA (ELINK)"
+                      alt={
+                        isEn
+                          ? 'K3 certification, technical inspection, and engineering consulting services by PT. ENERGI LINTANG KALIMA (ELINK)'
+                          : 'Layanan sertifikasi K3, inspeksi teknik, dan konsultasi PT. ENERGI LINTANG KALIMA (ELINK)'
+                      }
                       recommendedSize="1194 x 1600 px"
                       aspectLabel="3:4 Editorial Split"
+                      loading="lazy"
+                      decoding="async"
                       className="relative h-full w-full rounded border border-[#07172E]/15 shadow-xl"
                       imgClassName="h-full w-full object-cover object-center"
                     />
@@ -409,7 +428,13 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   <div className="relative h-full min-h-[240px] aspect-[3/2] lg:aspect-auto overflow-hidden rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-1.5 shadow-xl">
                     <img
                       src="/images/home/elink7.jpeg"
-                      alt="Tim inspeksi pengelasan PT. ENERGI LINTANG KALIMA (ELINK)"
+                      alt={
+                        isEn
+                          ? 'Welding inspection and Non-Destructive Testing (NDT) by PT. ENERGI LINTANG KALIMA (ELINK)'
+                          : 'Tim inspeksi pengelasan dan pengujian Non-Destructive Testing (NDT) PT. ENERGI LINTANG KALIMA (ELINK)'
+                      }
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full rounded object-cover object-center"
                     />

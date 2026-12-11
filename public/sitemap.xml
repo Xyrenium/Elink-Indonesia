@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home -->
+  <url>
+    <loc>https://elinkindonesia.com/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elinkindonesia.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elinkindonesia.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- About: Company Profile -->
+  <url>
+    <loc>https://elinkindonesia.com/tentang-kami/profil-perusahaan</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/tentang-kami/profil-perusahaan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/about/company-profile"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/about/company-profile</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/tentang-kami/profil-perusahaan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/about/company-profile"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- About: Vision & Mission -->
+  <url>
+    <loc>https://elinkindonesia.com/tentang-kami/visi-misi</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/tentang-kami/visi-misi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/about/vision-mission"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/about/vision-mission</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/tentang-kami/visi-misi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/about/vision-mission"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- About: Clients -->
+  <url>
+    <loc>https://elinkindonesia.com/tentang-kami/klien-kami</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/tentang-kami/klien-kami"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/about/clients"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/about/clients</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/tentang-kami/klien-kami"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/about/clients"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Services Index -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service 01 -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan/sertifikasi-re-sertifikasi</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/sertifikasi-re-sertifikasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/certification-recertification"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services/certification-recertification</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/sertifikasi-re-sertifikasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/certification-recertification"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service 02 -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan/inspeksi-asessment</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/inspeksi-asessment"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/inspection-assessment"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services/inspection-assessment</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/inspeksi-asessment"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/inspection-assessment"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service 03 -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan/welding-inspector-ndt</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/welding-inspector-ndt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/welding-inspector-ndt"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services/welding-inspector-ndt</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/welding-inspector-ndt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/welding-inspector-ndt"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service 04 -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan/servis-installer</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/servis-installer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/service-installer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services/service-installer</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/servis-installer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/service-installer"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service 05 -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan/teknikal-manpower</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/teknikal-manpower"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/technical-manpower"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services/technical-manpower</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/teknikal-manpower"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/technical-manpower"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Service 06 -->
+  <url>
+    <loc>https://elinkindonesia.com/layanan/konsultasi-teknis</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/konsultasi-teknis"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/technical-consultation"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/services/technical-consultation</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/layanan/konsultasi-teknis"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/services/technical-consultation"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://elinkindonesia.com/kontak</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/kontak"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://elinkindonesia.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://elinkindonesia.com/kontak"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elinkindonesia.com/en/contact"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

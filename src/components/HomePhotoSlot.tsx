@@ -9,6 +9,9 @@ interface HomePhotoSlotProps {
   className?: string;
   imgClassName?: string;
   overlayClassName?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function HomePhotoSlot({
@@ -19,6 +22,9 @@ export function HomePhotoSlot({
   className = '',
   imgClassName = 'h-full w-full object-cover',
   overlayClassName = '',
+  loading = 'eager',
+  decoding = 'async',
+  fetchPriority = 'auto',
 }: HomePhotoSlotProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -28,6 +34,9 @@ export function HomePhotoSlot({
         <img
           src={src}
           alt={alt}
+          loading={loading}
+          decoding={decoding}
+          fetchPriority={fetchPriority}
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
           className={imgClassName}

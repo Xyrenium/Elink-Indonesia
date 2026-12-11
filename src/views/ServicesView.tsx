@@ -82,7 +82,13 @@ export function ServicesView({
               <div className="aspect-video w-full overflow-hidden rounded">
                 <img
                   src="/images/home/elink8.jpeg"
-                  alt="Tim inspeksi pengelasan dan pengujian NDT PT. ENERGI LINTANG KALIMA (ELINK)"
+                  alt={
+                    isEn
+                      ? 'Certified Welding Inspector and ASNT Level II NDT testing by PT. ENERGI LINTANG KALIMA (ELINK)'
+                      : 'Pengawasan Welding Inspector dan pengujian NDT ASNT Level II PT. ENERGI LINTANG KALIMA (ELINK)'
+                  }
+                  decoding="async"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-center"
                 />

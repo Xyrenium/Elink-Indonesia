@@ -20,6 +20,8 @@ function ClientLogoTile({ src, alt }: { src: string; alt: string }) {
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setMissing(true)}
           className="max-h-full max-w-full object-contain"
@@ -128,7 +130,13 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                   <div className="aspect-[16/10] w-full overflow-hidden rounded">
                     <img
                       src="/images/home/elink5.jpeg"
-                      alt="Tim manajemen dan engineer PT. ENERGI LINTANG KALIMA (ELINK)"
+                      alt={
+                        isEn
+                          ? 'Management and certified engineering specialists of PT. ENERGI LINTANG KALIMA (ELINK) in Bekasi'
+                          : 'Tim manajemen dan tenaga ahli bersertifikat PT. ENERGI LINTANG KALIMA (ELINK) di Bekasi'
+                      }
+                      decoding="async"
+                      fetchPriority="high"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -244,7 +252,13 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 <div className="aspect-[1380/752] w-full overflow-hidden rounded">
                   <img
                     src="/images/home/elink9.jpeg"
-                    alt="Operasional proyek konstruksi dan komitmen keselamatan PT. ENERGI LINTANG KALIMA (ELINK)"
+                    alt={
+                      isEn
+                        ? 'Construction project operations and 3S workplace safety commitment at PT. ENERGI LINTANG KALIMA (ELINK)'
+                        : 'Operasional proyek konstruksi dan penerapan budaya keselamatan 3S PT. ENERGI LINTANG KALIMA (ELINK)'
+                    }
+                    decoding="async"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover object-center"
                   />
