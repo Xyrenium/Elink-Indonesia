@@ -1,14 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Award, Building2, CheckCircle2, FileText, ShieldCheck, Target } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { CLIENT_LOGOS } from '../data/clients';
-import {
-  COMPANY_DISCIPLINES,
-  COMPANY_INFO,
-  LEGAL_RECORDS,
-  MISSION_POINTS,
-  VISION_POINTS,
-} from '../data/company';
+import { COMPANY_INFO, getCompanyContent } from '../data/company';
 import { AboutSection } from '../types/navigation';
 
 interface AboutViewProps {
@@ -55,10 +50,14 @@ function ClientLogoTile({ src, alt }: { src: string; alt: string }) {
 }
 
 export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { disciplines, legalRecords, visionPoints, missionPoints } = getCompanyContent(lang);
+
   const tabs: { id: AboutSection; label: string }[] = [
-    { id: 'profil', label: 'Profil Perusahaan' },
-    { id: 'visi-misi', label: 'Visi Misi' },
-    { id: 'klien', label: 'Klien Kami' },
+    { id: 'profil', label: isEn ? 'Company Profile' : 'Profil Perusahaan' },
+    { id: 'visi-misi', label: isEn ? 'Vision & Mission' : 'Visi Misi' },
+    { id: 'klien', label: isEn ? 'Our Clients' : 'Klien Kami' },
   ];
 
   return (
@@ -68,13 +67,15 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
         <div className="pointer-events-none absolute inset-0 architectural-grid-dark opacity-60" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-xs font-semibold tracking-wider text-[#E5BE5E]">
-            Tentang Perusahaan · {COMPANY_INFO.name}
+            {isEn ? 'About Us' : 'Tentang Perusahaan'} · {COMPANY_INFO.name}
           </div>
           <h1
             className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white"
             style={{ textWrap: 'balance' }}
           >
-            Integritas Rekayasa, Kepatuhan Hukum &amp; Kepercayaan Industri
+            {isEn
+              ? 'Integrity, Compliance & Trust'
+              : 'Integritas, Kepatuhan & Kepercayaan'}
           </h1>
 
           {/* Interactive Submenu Tabs */}
@@ -116,7 +117,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 <div className="flex items-center gap-3 text-[#B8841E]">
                   <Building2 className="h-5 w-5" />
                   <span className="text-xs font-bold tracking-wider">
-                    Profil Eksekutif Perusahaan
+                    {isEn ? 'Executive Company Profile' : 'Profil Eksekutif Perusahaan'}
                   </span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#07172E]">
@@ -127,7 +128,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                   <div className="aspect-[16/10] w-full overflow-hidden rounded">
                     <img
                       src="/images/home/elink5.jpeg"
-                      alt="Tim manajemen dan engineer PT ENERGI LINTANG KALIMA (ELINK)"
+                      alt="Tim manajemen dan engineer PT. ENERGI LINTANG KALIMA (ELINK)"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -135,25 +136,38 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 </div>
 
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
-                  PT. ENERGI LINTANG KALIMA (ELINK) adalah perusahaan jasa dengan dukungan tenaga
-                  ahli dan personel yang bersertifikat serta memiliki kompetensi di masing - masing
-                  bidang.
+                  {isEn
+                    ? 'PT. ENERGI LINTANG KALIMA (ELINK) is a technical services company supported by certified experts and personnel with proven competence in each respective field.'
+                    : 'PT. ENERGI LINTANG KALIMA (ELINK) adalah perusahaan jasa dengan dukungan tenaga ahli dan personel yang bersertifikat serta memiliki kompetensi di masing - masing bidang.'}
                 </p>
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
-                  Kami berdedikasi menghadirkan solusi terpadu di bidang{' '}
-                  <strong className="font-semibold text-[#07172E]">
-                    Consultant, Certification, Inspection, Service, Welding Inspector &amp; NDT,
-                    serta Technical &amp; Manpower
-                  </strong>
-                  .
+                  {isEn ? (
+                    <>
+                      We are dedicated to delivering the finest services and solutions in{' '}
+                      <strong className="font-semibold text-[#07172E]">
+                        Consultant, Certification, Inspection &amp; Assessment, Service &amp;
+                        Installer, Welding Inspector &amp; NDT, as well as Technical &amp; Manpower
+                      </strong>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      Kami berdedikasi untuk menghadirkan layanan dan solusi terbaik di bidang{' '}
+                      <strong className="font-semibold text-[#07172E]">
+                        Consultant, Certification, Inspection &amp; Asessment, Service &amp;
+                        Installer, Welding Inspector &amp; NDT, serta Technical &amp; Manpower
+                      </strong>
+                      .
+                    </>
+                  )}
                 </p>
 
                 <div className="pt-2">
                   <h3 className="font-display text-sm font-bold text-[#07172E] mb-3">
-                    Tujuh Pilar Utama Kami
+                    {isEn ? 'Our Six Core Pillars' : 'Enam Pilar Utama Kami'}
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-flow-col sm:grid-rows-4 gap-3">
-                    {COMPANY_DISCIPLINES.map((item, idx) => (
+                  <div className="grid grid-cols-1 sm:grid-flow-col sm:grid-rows-3 gap-3">
+                    {disciplines.map((item, idx) => (
                       <div
                         key={item}
                         className="flex items-center gap-3 rounded border border-[#C8962E]/30 bg-[#F6F8FB] px-4 py-3 text-sm font-semibold text-[#07172E]"
@@ -173,19 +187,22 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 <div className="flex items-center gap-3 text-[#F0CE75]">
                   <FileText className="h-5 w-5" />
                   <span className="text-xs font-bold tracking-wider">
-                    Legalitas Resmi Perusahaan
+                    {isEn ? 'Official Corporate Legalities' : 'Legalitas Resmi Perusahaan'}
                   </span>
                 </div>
                 <h3 className="mt-3 font-display text-xl font-bold text-white">
-                  Dokumen Pendirian &amp; Kepatuhan Pajak
+                  {isEn
+                    ? 'Incorporation & Tax Compliance Documents'
+                    : 'Dokumen Pendirian & Kepatuhan Pajak'}
                 </h3>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  Seluruh transaksi jasa teknik, penerbitan faktur pajak, dan kemitraan pengadaan
-                  korporasi didukung legalitas badan hukum yang terdaftar resmi.
+                  {isEn
+                    ? 'All service transactions, tax invoice issuance, and corporate procurement partnerships are backed by officially registered legal entity credentials.'
+                    : 'Seluruh transaksi jasa, penerbitan faktur pajak, dan kemitraan pengadaan korporasi didukung legalitas badan hukum yang terdaftar resmi.'}
                 </p>
 
                 <div className="mt-6 space-y-4">
-                  {LEGAL_RECORDS.map((record) => (
+                  {legalRecords.map((record) => (
                     <div
                       key={record.label}
                       className="rounded border border-[#C8962E]/35 bg-[#0D2546] p-4"
@@ -217,20 +234,41 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
           transition={{ duration: 0.25 }}
           className="bg-[#F6F8FB] py-14 lg:py-20 text-[#07172E]"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="mx-auto max-w-4xl">
+              <div className="relative overflow-hidden rounded-lg border border-[#C8962E]/70 bg-[#07172E] p-1.5 shadow-xl">
+                <span className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t border-l border-[#E5BE5E]" />
+                <span className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t border-r border-[#E5BE5E]" />
+                <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 border-b border-l border-[#E5BE5E]" />
+                <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
+                <div className="aspect-[1380/752] w-full overflow-hidden rounded">
+                  <img
+                    src="/images/home/elink9.jpeg"
+                    alt="Operasional proyek konstruksi dan komitmen keselamatan PT. ENERGI LINTANG KALIMA (ELINK)"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 items-stretch">
               {/* Visi Panel (Deep Dark Blue + Gold Trim) */}
               <div className="rounded-lg border border-[#C8962E]/70 bg-[#07172E] p-8 sm:p-10 text-white shadow-xl flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-2.5 text-[#F0CE75]">
                     <ShieldCheck className="h-5 w-5" />
-                    <span className="text-xs font-bold tracking-wider">Visi Perusahaan</span>
+                    <span className="text-xs font-bold tracking-wider">
+                      {isEn ? 'Company Vision' : 'Visi Perusahaan'}
+                    </span>
                   </div>
                   <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-white">
-                    Komitmen Keunggulan dan Budaya 3S
+                    {isEn
+                      ? 'Commitment, Excellence, and 3S Culture'
+                      : 'Komitmen, Keunggulan, dan Budaya 3S'}
                   </h2>
                   <div className="mt-8 space-y-5">
-                    {VISION_POINTS.map((point, index) => (
+                    {visionPoints.map((point, index) => (
                       <div
                         key={point}
                         className="flex items-start gap-4 rounded border border-[#C8962E]/30 bg-[#0D2546] p-5"
@@ -246,7 +284,9 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                   </div>
                 </div>
                 <div className="mt-8 border-t border-[#C8962E]/25 pt-4 text-xs text-slate-300">
-                  Prinsip 3S: Sebelum · Sesaat · Sesudah melaksanakan pekerjaan.
+                  {isEn
+                    ? '3S Principle: Before · During · After executing work.'
+                    : 'Prinsip 3S: Sebelum · Sesaat · Sesudah melaksanakan pekerjaan.'}
                 </div>
               </div>
 
@@ -255,13 +295,17 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 <div>
                   <div className="inline-flex items-center gap-2.5 text-[#B8841E]">
                     <Target className="h-5 w-5" />
-                    <span className="text-xs font-bold tracking-wider">Misi Perusahaan</span>
+                    <span className="text-xs font-bold tracking-wider">
+                      {isEn ? 'Company Mission' : 'Misi Perusahaan'}
+                    </span>
                   </div>
                   <h2 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#07172E]">
-                    Efisiensi Operasional dan Inovasi Layanan
+                    {isEn
+                      ? 'Operational Efficiency and Service Innovation'
+                      : 'Efisiensi Operasional dan Inovasi Layanan'}
                   </h2>
                   <div className="mt-8 space-y-5">
-                    {MISSION_POINTS.map((point, index) => (
+                    {missionPoints.map((point, index) => (
                       <div
                         key={point}
                         className="flex items-start gap-4 rounded border border-[#C8962E]/35 bg-[#F6F8FB] p-5"
@@ -280,7 +324,9 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                   </div>
                 </div>
                 <div className="mt-8 border-t border-[#C8962E]/25 pt-4 text-xs text-[#0D2546]/70">
-                  Berorientasi pada ketepatan waktu, efisiensi aset, dan perluasan jaringan mitra.
+                  {isEn
+                    ? 'Focused on punctual delivery, asset efficiency, and expanding partner networks.'
+                    : 'Berorientasi pada ketepatan waktu, efisiensi aset, dan perluasan jaringan mitra.'}
                 </div>
               </div>
             </div>
@@ -301,7 +347,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
             <div className="mb-10 flex items-center gap-3 text-[#F0CE75]">
               <Award className="h-5 w-5" />
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Klien Kami
+                {isEn ? 'Our Clients' : 'Klien Kami'}
               </h2>
             </div>
 

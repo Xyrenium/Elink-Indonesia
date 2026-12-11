@@ -10,8 +10,9 @@ import {
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_INFO } from '../data/company';
-import { SERVICES, ServiceCategoryId, ServiceItem } from '../data/services';
+import { getServices, ServiceCategoryId } from '../data/services';
 import { ServiceDetailModal } from '../components/ServiceDetailModal';
 
 interface ServicesViewProps {
@@ -40,34 +41,63 @@ export function ServicesView({
   focusedService,
   onFocusService,
 }: ServicesViewProps) {
-  const [modalService, setModalService] = useState<ServiceItem | null>(null);
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const services = getServices(lang);
+
+  const [modalServiceId, setModalServiceId] = useState<ServiceCategoryId | null>(null);
 
   useEffect(() => {
     if (focusedService) {
-      const target = SERVICES.find((s) => s.id === focusedService) || null;
+      const target = services.find((s) => s.id === focusedService);
       if (target) {
-        setModalService(target);
+        setModalServiceId(target.id);
       }
     }
-  }, [focusedService]);
+  }, [focusedService, services]);
+
+  const modalService = modalServiceId
+    ? services.find((s) => s.id === modalServiceId) ?? null
+    : null;
 
   const handleCloseModal = () => {
-    setModalService(null);
+    setModalServiceId(null);
   };
 
   const visibleServices = focusedService
-    ? SERVICES.filter((s) => s.id === focusedService)
-    : SERVICES;
+    ? services.filter((s) => s.id === focusedService)
+    : services;
 
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-[#F6F8FB] text-[#07172E]">
       {/* Luxury Dark-Blue & Gold-Trimmed Service Cards Grid */}
-      <section className="py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-12">
+          <div className="mx-auto max-w-5xl">
+            <div className="relative overflow-hidden rounded-lg border border-[#C8962E]/70 bg-[#07172E] p-1.5 shadow-xl">
+              <span className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t border-l border-[#E5BE5E]" />
+              <span className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t border-r border-[#E5BE5E]" />
+              <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 border-b border-l border-[#E5BE5E]" />
+              <span className="pointer-events-none absolute bottom-3 right-3 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
+              <div className="aspect-video w-full overflow-hidden rounded">
+                <img
+                  src="/images/home/elink8.jpeg"
+                  alt="Tim inspeksi pengelasan dan pengujian NDT PT. ENERGI LINTANG KALIMA (ELINK)"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {visibleServices.map((service, index) => {
               const Icon = getServiceIcon(service.id);
               const isHighlighted = focusedService === service.id;
+
+              const waText = isEn
+                ? `Hello PT. ENERGI LINTANG KALIMA (ELINK), I would like to consult regarding ${service.title}.`
+                : `Halo PT. ENERGI LINTANG KALIMA (ELINK), saya ingin konsultasi mengenai layanan ${service.title}.`;
 
               return (
                 <motion.article
@@ -89,13 +119,29 @@ export function ServicesView({
                           <Icon className="h-5 w-5" />
                         </span>
                         <span className="font-mono text-xs font-semibold text-[#E5BE5E] tabular-nums">
-                          Kategori {service.index}
+                          {isEn ? `Category ${service.index}` : `Kategori ${service.index}`}
                         </span>
                       </div>
                     </div>
 
                     <h2 className="mt-5 font-display text-xl font-bold text-white">
-                      {service.title}
+                      {service.id === 'servis-installer' ? (
+                        isEn ? (
+                          <>
+                            Service &amp; Installer
+                            <br />
+                            Mechanical - Electrical
+                          </>
+                        ) : (
+                          <>
+                            Servis &amp; Installer
+                            <br />
+                            Mekanikal - Elektrikal
+                          </>
+                        )
+                      ) : (
+                        service.title
+                      )}
                     </h2>
 
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
@@ -129,20 +175,22 @@ export function ServicesView({
                   <div className="mt-7 flex items-center gap-3 border-t border-[#C8962E]/25 pt-5">
                     <button
                       type="button"
-                      onClick={() => setModalService(service)}
+                      onClick={() => setModalServiceId(service.id)}
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded border border-[#F0CE75]/80 gold-gradient-bg px-4 py-2.5 text-xs sm:text-sm font-bold text-[#07172E] transition-transform duration-150 hover:brightness-105 active:scale-[0.98] cursor-pointer whitespace-nowrap"
                     >
                       <Eye className="h-4 w-4" />
-                      <span>Lihat Detail</span>
+                      <span>{isEn ? 'View Details' : 'Lihat Detail'}</span>
                     </button>
 
                     <a
-                      href={`${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(
-                        `Halo PT ENERGI LINTANG KALIMA (ELINK), saya ingin konsultasi mengenai layanan ${service.title}.`
-                      )}`}
+                      href={`${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(waText)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Konsultasi WhatsApp ${service.title}`}
+                      aria-label={
+                        isEn
+                          ? `WhatsApp Consultation ${service.title}`
+                          : `Konsultasi WhatsApp ${service.title}`
+                      }
                       className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[#C8962E]/60 bg-[#0D2546] text-[#F0CE75] transition-colors hover:border-[#F0CE75] hover:bg-[#13325E]"
                     >
                       <MessageCircle className="h-4 w-4" />
@@ -160,7 +208,7 @@ export function ServicesView({
                 onClick={() => onFocusService(null)}
                 className="rounded border border-[#07172E] bg-[#07172E] px-6 py-2.5 text-sm font-semibold text-[#F0CE75] hover:bg-[#0D2546] transition-colors cursor-pointer"
               >
-                Tampilkan Seluruh 6 Kategori Layanan
+                {isEn ? 'Show All 6 Service Categories' : 'Tampilkan Seluruh 6 Kategori Layanan'}
               </button>
             </div>
           )}

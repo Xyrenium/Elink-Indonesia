@@ -1,3 +1,5 @@
+import type { Language } from '../context/LanguageContext';
+
 export type ServiceCategoryId =
   | 'sertifikasi'
   | 'inspeksi'
@@ -73,7 +75,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'inspeksi',
     index: '02',
     menuLabel: 'Inspeksi dan asessment',
-    title: 'Inspeksi dan Asessment',
+    title: 'Inspeksi & Asessment',
     shortSummary:
       'Pemeriksaan, penilaian, uji fungsi kondisi fisik, performa termal, integritas struktur, uji fungsi dan keandalan proteksi sistem mekanikal maupun elektrikal.',
     highlights: ['Visual Check', 'Alat Ukur Valid', 'Uji Fungsi', 'Uji Pembebanan'],
@@ -112,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'welding-ndt',
     index: '03',
     menuLabel: 'Welding inspektor dan ndt',
-    title: 'Welding Inspector dan NDT',
+    title: 'Welding Inspector & NDT',
     shortSummary:
       'Pengawasan dan pemeriksaan serta pengujian hasil dari pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh inspector ASNT level II',
     highlights: ['VT', 'MT', 'PT', 'UT', 'RT / RI'],
@@ -274,3 +276,255 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
 ];
+
+export const SERVICES_EN: ServiceItem[] = [
+  {
+    id: 'sertifikasi',
+    index: '01',
+    menuLabel: 'Certification & re-certification',
+    title: 'Certification & Re-Certification',
+    shortSummary: 'Licensing and regulatory certification handling across industrial sectors.',
+    highlights: ['OHS / K3', 'SIA / SILO', 'SIO', 'SLO', 'SLF', 'RKK / SKK'],
+    description:
+      'End-to-end assistance from document readiness audits, field technical inspections, and statutory testing with authorized agencies, through to new permit issuance and periodic re-certification to ensure full compliance with national regulations.',
+    subGroups: [
+      {
+        groupTitle: 'Scope of Services',
+        items: [
+          'K3 (Occupational Health & Safety)',
+          'SIA / SILO (Equipment Permit / Operational Worthiness Permit)',
+          'SIO / Operator License (Certified Operator Permit)',
+          'SLO (Electrical Operational Worthiness Certificate)',
+          'SLF (Building Functional Worthiness Certificate)',
+          'RKK / SKK (Fire Safety Recommendation / Fire Safety Certificate)',
+        ],
+      },
+    ],
+    standards: [
+      'Law No. 1 of 1970 on Occupational Safety',
+      'Ministry of Manpower RI (Kemnaker) Regulations',
+      'Electricity Law & ESDM / DJK Standards',
+      'Government Regulation No. 16 of 2021 on Buildings (SLF)',
+    ],
+    deliverables: [
+      'Verified Inspection & Technical Evaluation Report',
+      'Official Certificate / Operational Worthiness Permit (SILO/SIA/SLO/SLF)',
+      'Annual Re-Certification Schedule & Compliance Reminder Matrix',
+      'Field Inspection Minutes & Corrective Recommendations',
+    ],
+    methodology: [
+      'Audit of technical documents and As-Built Drawings',
+      'Field non-destructive, electrical, and load testing',
+      'Verification coordination with inspection bodies and government authorities',
+      'Certificate issuance and digital compliance archive delivery',
+    ],
+  },
+  {
+    id: 'inspeksi',
+    index: '02',
+    menuLabel: 'Inspection & assessment',
+    title: 'Inspection & Assessment',
+    shortSummary:
+      'Examination, evaluation, functional testing of physical condition, thermal performance, structural integrity, and protection reliability of mechanical and electrical systems.',
+    highlights: ['Visual Check', 'Calibrated Measurement', 'Function Test', 'Load Test'],
+    description:
+      'Comprehensive technical inspection services to detect early anomalies before equipment failure, optimize production asset lifespan, and safeguard operational reliability across mechanical and medium-to-low voltage electrical infrastructure.',
+    subGroups: [
+      {
+        groupTitle: 'Mechanical & Electrical Inspection & Assessment',
+        items: [
+          'Detailed visual inspection',
+          'Actual assessment using calibrated measuring instruments for valid results',
+          'Functional testing and load testing to verify equipment performance',
+        ],
+      },
+    ],
+    standards: [
+      'PUIL 2011 / SNI 0225',
+      'IEC 60364 & IEEE Electrical Maintenance Standards',
+      'ASME Boiler & Pressure Vessel Code',
+      'NFPA 25 (Inspection & Testing of Water-Based Fire Protection)',
+    ],
+    deliverables: [
+      'Comprehensive Inspection Report with visual & thermography documentation',
+      'Grounding, Insulation Resistance & Phase Load Measurement Profile',
+      'Prioritized Risk Mitigation List (Critical, Major, Minor)',
+      'Condition-Based Preventive Maintenance Recommendations',
+    ],
+    methodology: [
+      'Visual & dimensional check against manufacturer specifications',
+      'Precision measurement using calibrated diagnostic instruments',
+      'Component degradation trend analysis and safety risk evaluation',
+      'Preparation of Official Inspection and Testing Report (LHPP)',
+    ],
+  },
+  {
+    id: 'welding-ndt',
+    index: '03',
+    menuLabel: 'Welding inspector & NDT',
+    title: 'Welding Inspector & NDT',
+    shortSummary:
+      'Supervision, inspection, and weld testing using Non-Destructive Testing (NDT) methods conducted by ASNT Level II certified inspectors.',
+    highlights: ['VT', 'MT', 'PT', 'UT', 'RT / RI'],
+    description:
+      'Supervising and ensuring welding outcomes meet applicable codes through certified Welding Inspectors, alongside assessment and weld testing using Non-Destructive Testing (NDT) methods by ASNT Level II personnel for manufacturing, fabrication, construction, and industrial pipeline sectors.',
+    subGroups: [
+      {
+        groupTitle: 'Non-Destructive Testing (NDT) Methods',
+        items: [
+          'VT (Visual Testing) — Weld profile, dimensional, and surface discontinuity inspection',
+          'MT (Magnetic Particle Testing) — Surface & sub-surface crack detection on ferromagnetic materials',
+          'PT (Liquid Penetrant Testing) — Surface-breaking flaw detection on non-porous materials',
+          'UT (Ultrasonic Testing) — Wall thickness measurement & internal flaw detection via ultrasonic waves',
+          'RT / RI (Radiographic Testing & Radiographic Interpretation) — Internal radiographic weld inspection & film interpretation',
+        ],
+      },
+    ],
+    standards: [
+      'AWS D1.1 Structural Welding Code',
+      'ASME Section V (Nondestructive Examination) & Section IX',
+      'API 1104 & API 650 / 653',
+      'ISO 9712 & ASNT SNT-TC-1A Qualification',
+    ],
+    deliverables: [
+      'Official NDT Examination Report per joint (Weld Map & Joint Traceability)',
+      'WPS (Welding Procedure Specification) & PQR Verification',
+      'Welder Qualification Record Evaluation',
+      'Radiographic Film Interpretation Sheet & Ultrasonic Thickness Mapping',
+    ],
+    methodology: [
+      'Review of WPS, PQR, and Material Mill Certificates',
+      'Pre-weld fit-up inspection and in-process welding parameter monitoring',
+      'NDT execution (VT, MT, PT, UT, RT) per standard acceptance criteria',
+      'Final release & quality documentation for project handover',
+    ],
+  },
+  {
+    id: 'servis-installer',
+    index: '04',
+    menuLabel: 'Service & installer',
+    title: 'Service & Installer Mechanical - Electrical',
+    shortSummary:
+      'New installation, retrofit, commissioning, and scheduled maintenance for power systems, lightning protection, and electrical distribution panels.',
+    highlights: ['Genset & Hydrant', 'Solar PV (PLTS)', 'Transformer & Cubicle', 'Panels & MCFA'],
+    description:
+      'Integrated installation and maintenance execution combining precision workmanship and 3S safety procedures (Before, During, and After) to ensure the reliability of backup power, solar energy, and fire protection infrastructure in full compliance with industry standards.',
+    subGroups: [
+      {
+        groupTitle: 'Mechanical Division',
+        items: [
+          'Genset — Unit installation, ATS/AMF panel synchronization, overhaul, and periodic servicing',
+          'Hydrant System — Installation of hydrant piping networks, pillars, boxes, and fire pumps',
+          'Solar PV (PLTS) — Structural design, solar module installation, inverters, and grid integration',
+        ],
+      },
+      {
+        groupTitle: 'Electrical Division',
+        items: [
+          'Transformer — Distribution transformer installation, oil purification, and ratio/insulation testing',
+          'Cubicle — Installation & maintenance of medium-voltage switchgear (20 kV)',
+          'Electrical Panels — Fabrication, installation & maintenance of LVMDP, SDP, and Capacitor Banks',
+          'Lightning Protection — Conventional/electrostatic external protection & grounding system installation',
+          'MCFA Panel System — Master Control Fire Alarm & detector installation and integration',
+        ],
+      },
+    ],
+    standards: [
+      'PUIL & PLN SPLN Standards',
+      'SNI 03-7015 (Building Lightning Protection Systems)',
+      'NFPA 20 & NFPA 72 (Fire Pump & Fire Alarm System)',
+      'IEC 62446 (Grid Connected Photovoltaic Systems)',
+    ],
+    deliverables: [
+      'Updated Shop Drawings, As-Built Drawings & Wiring Diagrams',
+      'Complete Testing & Commissioning Report (FAT / SAT)',
+      'Installation Workmanship Warranty & Periodic Maintenance Logbook',
+      'Basic Operational Training for Client Facility Operators',
+    ],
+    methodology: [
+      'Detailed site survey and actual load capacity verification',
+      'Application of 3S safety procedures (Before, During, After) on site',
+      'Mechanical & electrical installation by certified specialist technicians',
+      'Pre-commissioning, full-load testing, and official handover',
+    ],
+  },
+  {
+    id: 'manpower',
+    index: '05',
+    menuLabel: 'Technical & manpower',
+    title: 'Technical & Manpower',
+    shortSummary:
+      'Provision and official certification licensing of Kemnaker-certified industrial operators and technical specialists.',
+    highlights: ['Operator SIO', 'K3 License', 'Certified Technicians', 'Site Support'],
+    description:
+      'Supply and licensing management for officially certified Operators (SIO / Operator License) and qualified Specialist Technicians.',
+    subGroups: [
+      {
+        groupTitle: 'Technical Personnel & Operator Licensing Services',
+        items: [
+          'New issuance and renewal of SIO / Operator & Technician Licenses',
+          'Deployment of mechanical, electrical technicians, and field K3 supervisors for projects and plant operations',
+          'Technical competency verification and safe work procedure briefing (JSA & Permit to Work)',
+        ],
+      },
+    ],
+    showStandards: true,
+    standards: [
+      'Law No. 1 of 1970 (on Occupational Safety)',
+      'Ministry of Manpower (Permenaker) regulations tailored to the selected operational discipline',
+      'Indonesian National Work Competency Standards (SKKNI)',
+    ],
+    deliverables: [
+      'Official SIO License Card / Operator Competency Certificate',
+      'Technical Personnel Competency Profile & Safety Track Record',
+      'HR Compliance Documentation for K3 & ISO 45001 Audits',
+    ],
+    methodology: [
+      'Identification of operator class requirements based on equipment capacity',
+      'Coordination of theoretical and practical assessments with accredited training bodies',
+      'Active license issuance and periodic validity monitoring',
+    ],
+  },
+  {
+    id: 'konsultasi',
+    index: '06',
+    menuLabel: 'Technical consultation',
+    title: 'Technical Consultation',
+    shortSummary:
+      'Complimentary consultation for planning, troubleshooting, energy efficiency, and regulatory compliance of mechanical & electrical systems.',
+    highlights: ['Free Consult', 'Mechanical', 'Electrical', 'Compliance Audit'],
+    description:
+      'We at PT. ENERGI LINTANG KALIMA provide complimentary consultation sessions to help your company identify the most efficient, safe, and budget-aligned solutions.',
+    subGroups: [
+      {
+        groupTitle: 'Mechanical, Electrical & Licensing Free Consultation',
+        items: [
+          'Free Mechanical & Electrical Consultation',
+          'Free NDT Consultation',
+          'Compliance mapping for K3, SIA/SILO, SIO / Operator License, SLO, SLF, RKK / Fire Safety SKK permits',
+        ],
+      },
+    ],
+    standards: [
+      'Industrial Engineering & Energy Audit Best Practices',
+      'Kemnaker, ESDM & PUPR Regulatory Compliance',
+    ],
+    deliverablesTitle: 'Free consultation available for :',
+    deliverables: [
+      '01. Certification & Re-Certification',
+      '02. Inspection & Assessment',
+      '03. Welding Inspector & NDT',
+      '04. Service & Installer',
+      '05. Technical & Manpower',
+    ],
+    methodology: [
+      'Initial discussion of technical needs and challenges via WhatsApp or direct meeting',
+      'Review of equipment specification data and on-site conditions',
+      'Preparation of a measurable and transparent technical action plan',
+    ],
+  },
+];
+
+export function getServices(lang: Language): ServiceItem[] {
+  return lang === 'en' ? SERVICES_EN : SERVICES;
+}

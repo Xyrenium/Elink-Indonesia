@@ -1,8 +1,13 @@
 import { motion } from 'motion/react';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { COMPANY_INFO } from '../data/company';
+import { useLanguage } from '../context/LanguageContext';
+import { COMPANY_INFO, getCompanyContent } from '../data/company';
 
 export function ContactView() {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { address } = getCompanyContent(lang);
+
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-[#F6F8FB] text-[#07172E]">
       {/* Dark Blue Header */}
@@ -10,17 +15,20 @@ export function ContactView() {
         <div className="pointer-events-none absolute inset-0 architectural-grid-dark opacity-60" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-xs font-semibold tracking-wider text-[#E5BE5E]">
-            Hubungi Kami · {COMPANY_INFO.name}
+            {isEn ? 'Contact Us' : 'Hubungi Kami'} · {COMPANY_INFO.name}
           </div>
           <h1
             className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white"
             style={{ textWrap: 'balance' }}
           >
-            Konsultasi, Penjadwalan Survei Lapangan dan Quotation
+            {isEn
+              ? 'Consultation, Site Survey Scheduling & Quotation'
+              : 'Konsultasi, Penjadwalan Survei Lapangan dan Quotation'}
           </h1>
           <p className="mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-            Anda akan terhubung langsung dengan tim kami ELINK melalui kantor kami di Bekasi,
-            saluran WhatsApp resmi atau melalui korespondensi email korporasi.
+            {isEn
+              ? 'Connect directly with our ELINK team through our Bekasi head office, official WhatsApp channel, or corporate email correspondence.'
+              : 'Anda akan terhubung langsung dengan tim kami ELINK melalui kantor kami di Bekasi, saluran WhatsApp resmi atau melalui korespondensi email korporasi.'}
           </p>
         </div>
       </section>
@@ -42,7 +50,7 @@ export function ContactView() {
                 <span className="pointer-events-none absolute bottom-3.5 right-3.5 z-10 h-3 w-3 border-b border-r border-[#E5BE5E]" />
                 <img
                   src="/images/home/elink4.jpeg"
-                  alt="Inspeksi alat berat oleh tim engineer PT ENERGI LINTANG KALIMA (ELINK)"
+                  alt="Inspeksi alat berat oleh tim engineer PT. ENERGI LINTANG KALIMA (ELINK)"
                   referrerPolicy="no-referrer"
                   className="h-full w-full rounded object-cover"
                 />
@@ -62,10 +70,10 @@ export function ContactView() {
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                  Alamat Kantor Pusat
+                  {isEn ? 'Head Office Address' : 'Alamat Kantor Pusat'}
                 </div>
                 <p className="mt-2 text-base font-semibold leading-relaxed text-white">
-                  {COMPANY_INFO.address}
+                  {address}
                 </p>
               </motion.div>
 
@@ -81,7 +89,7 @@ export function ContactView() {
                     <Phone className="h-5 w-5" />
                   </div>
                   <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                    Telepon &amp; WhatsApp Resmi
+                    {isEn ? 'Official Phone & WhatsApp' : 'Telepon & WhatsApp Resmi'}
                   </div>
                   <p className="mt-2 font-mono text-xl font-bold text-white tabular-nums">
                     {COMPANY_INFO.phoneDisplay}
@@ -102,7 +110,7 @@ export function ContactView() {
                     className="inline-flex items-center gap-1.5 rounded border border-[#C8962E]/50 bg-[#0D2546] px-3.5 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    <span>Telepon</span>
+                    <span>{isEn ? 'Call' : 'Telepon'}</span>
                   </a>
                 </div>
               </motion.div>
@@ -119,7 +127,7 @@ export function ContactView() {
                     <Mail className="h-5 w-5" />
                   </div>
                   <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                    Email Korporasi
+                    {isEn ? 'Corporate Email' : 'Email Korporasi'}
                   </div>
                   <p className="mt-2 font-mono text-base sm:text-lg font-semibold text-white break-all">
                     {COMPANY_INFO.email}
@@ -131,7 +139,7 @@ export function ContactView() {
                     className="inline-flex items-center gap-2 rounded border border-[#C8962E]/50 bg-[#0D2546] px-4 py-2 text-xs font-semibold text-[#F0CE75] hover:border-[#F0CE75]"
                   >
                     <Mail className="h-3.5 w-3.5" />
-                    <span>Kirim Email Langsung</span>
+                    <span>{isEn ? 'Send Direct Email' : 'Kirim Email Langsung'}</span>
                   </a>
                 </div>
               </motion.div>
@@ -148,18 +156,24 @@ export function ContactView() {
                     <Clock className="h-5 w-5" />
                   </div>
                   <div className="mt-5 text-xs font-semibold tracking-wider text-[#E5BE5E]">
-                    Jam Operasional
+                    {isEn ? 'Operating Hours' : 'Jam Operasional'}
                   </div>
                   <div className="mt-3 space-y-2.5 text-sm">
                     <div className="flex items-center justify-between gap-2 border-b border-[#C8962E]/20 pb-2">
-                      <span className="text-slate-200 font-medium">Senin - Jumat</span>
+                      <span className="text-slate-200 font-medium">
+                        {isEn ? 'Monday - Friday' : 'Senin - Jumat'}
+                      </span>
                       <span className="font-mono font-semibold text-[#F0CE75] tabular-nums">
                         09:00 - 17:00
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-300 font-medium">Sabtu &amp; Minggu</span>
-                      <span className="font-semibold text-slate-400">Tutup</span>
+                      <span className="text-slate-300 font-medium">
+                        {isEn ? 'Saturday & Sunday' : 'Sabtu & Minggu'}
+                      </span>
+                      <span className="font-semibold text-slate-400">
+                        {isEn ? 'Closed' : 'Tutup'}
+                      </span>
                     </div>
                   </div>
                 </div>

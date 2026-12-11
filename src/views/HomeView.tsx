@@ -1,8 +1,9 @@
 import { ChangeEvent, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Compass, ImagePlus, MessageCircle, ShieldCheck, X } from 'lucide-react';
-import { COMPANY_DISCIPLINES, COMPANY_INFO } from '../data/company';
-import { SERVICES, ServiceCategoryId } from '../data/services';
+import { useLanguage } from '../context/LanguageContext';
+import { COMPANY_INFO, getCompanyContent } from '../data/company';
+import { getServices, ServiceCategoryId } from '../data/services';
 import { AboutSection, MainPage } from '../types/navigation';
 import { HeroScene3D } from '../components/HeroScene3D';
 import { HomePhotoSlot } from '../components/HomePhotoSlot';
@@ -16,6 +17,11 @@ interface HomeViewProps {
 }
 
 export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
+  const { lang } = useLanguage();
+  const isEn = lang === 'en';
+  const { disciplines, whatsappDefaultMessage } = getCompanyContent(lang);
+  const services = getServices(lang);
+
   const heroSectionRef = useRef<HTMLElement>(null);
   const splitSectionRef = useRef<HTMLElement>(null);
   const [heroUploadedImage, setHeroUploadedImage] = useState<string | null>(null);
@@ -47,8 +53,26 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
   const splitPhotoY = useTransform(splitScroll, [0, 1], [-26, 26]);
 
   const waHref = `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(
-    COMPANY_INFO.whatsappDefaultMessage
+    whatsappDefaultMessage
   )}`;
+
+  const heroServices = isEn
+    ? [
+        'Certification & Re-Certification',
+        'Mechanical & Electrical Inspection & Assessment',
+        'Welding Inspector & NDT',
+        'Service / Maintenance',
+        'Mechanical & Electrical Installation',
+        'Technical & Manpower',
+      ]
+    : [
+        'Sertifikasi & Re-Sertifikasi',
+        'Inspeksi & Asessment Mekanikal & Elektrikal',
+        'Welding Inspector & NDT',
+        'Service/Maintenance',
+        'Instalasi Mekanikal & Elektrikal',
+        'Technical & Manpower',
+      ];
 
   return (
     <div className="relative">
@@ -69,7 +93,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
           >
             <HomePhotoSlot
               src="/images/home/hero-bg.jpg"
-              alt="Fasilitas Pembangkit Energi dan Infrastruktur Industri PT ENERGI LINTANG KALIMA"
+              alt="Fasilitas Pembangkit Energi dan Infrastruktur Industri PT. ENERGI LINTANG KALIMA"
               recommendedSize="1920 x 1080 px"
               aspectLabel="16:9 Full-Bleed"
               className="h-full w-full bg-transparent"
@@ -95,39 +119,25 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   className="font-display font-bold tracking-tight text-white leading-[1.08]"
                   style={{ fontSize: 'clamp(2.15rem, 3.8vw, 3.5rem)', textWrap: 'balance' }}
                 >
-                  Presisi &amp;{' '}
-                  <span className="gold-gradient-text">Keandalan</span>
+                  {isEn ? 'Precision & ' : 'Presisi & '}
+                  <span className="gold-gradient-text">
+                    {isEn ? 'Reliability' : 'Keandalan'}
+                  </span>
                 </h1>
 
                 <div className="space-y-3 text-base sm:text-[17px] leading-relaxed text-slate-200">
                   <p className="font-medium text-white">
-                    Mitra strategis untuk berkolaborasi di bidang jasa :
+                    {isEn
+                      ? 'Your strategic partner for collaboration in engineering services :'
+                      : 'Mitra strategis untuk berkolaborasi di bidang jasa :'}
                   </p>
                   <ul className="space-y-1.5 text-sm sm:text-base text-slate-200">
-                    <li className="flex items-start gap-2.5">
-                      <span className="font-bold text-[#E5BE5E]">-</span>
-                      <span>Sertifikasi &amp; Re-Sertifikasi</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="font-bold text-[#E5BE5E]">-</span>
-                      <span>Inspeksi &amp; Asessment Mekanikal &amp; Elektrikal</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="font-bold text-[#E5BE5E]">-</span>
-                      <span>Welding Inspector &amp; NDT</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="font-bold text-[#E5BE5E]">-</span>
-                      <span>Service/Maintenance</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="font-bold text-[#E5BE5E]">-</span>
-                      <span>Instalasi Mekanikal &amp; Elektrikal</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="font-bold text-[#E5BE5E]">-</span>
-                      <span>Technical &amp; Manpower</span>
-                    </li>
+                    {heroServices.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span className="font-bold text-[#E5BE5E]">-</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
@@ -145,7 +155,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     className="inline-flex items-center gap-2.5 rounded border border-[#F0CE75] gold-gradient-bg px-6 py-3.5 text-sm font-bold text-[#07172E] shadow-[0_10px_30px_rgba(200,150,46,0.28)] transition-transform duration-150 hover:brightness-105 active:scale-[0.98] whitespace-nowrap"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Konsultasi Gratis</span>
+                    <span>{isEn ? 'Free Consultation' : 'Konsultasi Gratis'}</span>
                   </motion.a>
 
                   <button
@@ -153,7 +163,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     onClick={() => onNavigate('layanan', { serviceId: null })}
                     className="inline-flex items-center gap-2 rounded border border-[#C8962E]/55 bg-[#0D2546]/90 px-6 py-3.5 text-sm font-semibold text-[#F0CE75] transition-colors hover:border-[#F0CE75] hover:bg-[#13325E] cursor-pointer whitespace-nowrap"
                   >
-                    <span>Lihat Layanan</span>
+                    <span>{isEn ? 'Explore Services' : 'Lihat Layanan'}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
@@ -171,7 +181,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     <div className="relative h-full w-full overflow-hidden rounded">
                       <img
                         src={heroUploadedImage}
-                        alt="Pratinjau gambar utama PT ENERGI LINTANG KALIMA"
+                        alt="Pratinjau gambar utama PT. ENERGI LINTANG KALIMA"
                         className="h-full w-full object-cover"
                       />
                       <button
@@ -187,7 +197,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     <div className="relative h-full w-full overflow-hidden rounded">
                       <img
                         src="/images/home/elink6.jpeg"
-                        alt="Operasional proyek dan konstruksi PT ENERGI LINTANG KALIMA (ELINK)"
+                        alt="Operasional proyek dan konstruksi PT. ENERGI LINTANG KALIMA (ELINK)"
                         referrerPolicy="no-referrer"
                         onError={() => setHeroStaticError(true)}
                         className="h-full w-full object-cover"
@@ -237,19 +247,19 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                 <div className="lg:col-span-6 flex">
                   <motion.div
                     style={{ y: splitPhotoY }}
-                    className="relative w-full min-h-[300px] lg:min-h-[440px]"
+                    className="relative w-full aspect-[3/4] lg:aspect-auto lg:min-h-[520px]"
                   >
                     <div
                       aria-hidden="true"
                       className="absolute -top-3 -left-3 right-3 bottom-3 rounded border border-[#C8962E]"
                     />
                     <HomePhotoSlot
-                      src="/images/home/elink2.png"
-                      alt="Inspeksi panel elektrikal oleh tim engineer PT ENERGI LINTANG KALIMA (ELINK)"
-                      recommendedSize="1200 x 900 px"
-                      aspectLabel="4:3 Editorial Split"
+                      src="/images/home/elink2.jpeg"
+                      alt="Layanan inspeksi, konsultasi, dan pengujian teknik PT. ENERGI LINTANG KALIMA (ELINK)"
+                      recommendedSize="1194 x 1600 px"
+                      aspectLabel="3:4 Editorial Split"
                       className="relative h-full w-full rounded border border-[#07172E]/15 shadow-xl"
-                      imgClassName="h-full w-full object-cover object-top"
+                      imgClassName="h-full w-full object-cover object-center"
                     />
                   </motion.div>
                 </div>
@@ -263,24 +273,28 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   className="lg:col-span-6 flex flex-col justify-center space-y-6"
                 >
                   <div className="text-xs font-semibold tracking-wider text-[#B8841E]">
-                    Profil Singkat Perusahaan · PT ENERGI LINTANG KALIMA
+                    {isEn
+                      ? 'Company Overview · PT. ENERGI LINTANG KALIMA'
+                      : 'Profil Singkat Perusahaan · PT. ENERGI LINTANG KALIMA'}
                   </div>
 
                   <h2
                     className="font-display font-bold tracking-tight text-[#07172E] leading-[1.15]"
                     style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.45rem)', textWrap: 'balance' }}
                   >
-                    Standarisasi dan Terintegrasi, dari Konsultasi hingga Berkolaborasi
+                    {isEn
+                      ? 'Standardized and Integrated, from Consultation to Collaboration'
+                      : 'Standarisasi dan Terintegrasi, dari Konsultasi hingga Berkolaborasi'}
                   </h2>
 
                   <p className="text-base leading-relaxed text-[#0D2546]/90">
-                    Berbasis di Bekasi Jawa Barat, ELINK hadir sebagai solusi menyeluruh untuk
-                    bekerjasama serta berkolaborasi di berbagai bidang usaha industri, manufaktur,
-                    pembangkit energi, konstruksi, pergudangan, gedung komersil dan lain - lain.
+                    {isEn
+                      ? 'Based in Bekasi, West Java, ELINK serves as a comprehensive solution for strategic partnerships and collaboration across industrial, manufacturing, power generation, construction, warehousing, commercial buildings, and other sectors.'
+                      : 'Berbasis di Bekasi Jawa Barat, ELINK hadir sebagai solusi menyeluruh untuk bekerjasama serta berkolaborasi di berbagai bidang usaha industri, manufaktur, pembangkit energi, konstruksi, pergudangan, gedung komersil dan lain - lain.'}
                   </p>
 
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-y border-[#C8962E]/35 py-4 text-sm font-medium text-[#0D2546]">
-                    {COMPANY_DISCIPLINES.map((discipline) => (
+                    {disciplines.map((discipline) => (
                       <div key={discipline} className="flex items-center gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#C8962E] shrink-0" />
                         <span>{discipline}</span>
@@ -294,7 +308,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                       onClick={() => onNavigate('tentang', { aboutSection: 'profil' })}
                       className="inline-flex items-center gap-2 rounded bg-[#07172E] px-6 py-3 text-sm font-semibold text-[#F0CE75] border border-[#C8962E]/70 transition-colors hover:bg-[#0D2546] cursor-pointer whitespace-nowrap"
                     >
-                      <span>Baca Profil &amp; Legalitas</span>
+                      <span>{isEn ? 'Read Profile & Legalities' : 'Baca Profil & Legalitas'}</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
                     <button
@@ -302,7 +316,7 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                       onClick={() => onNavigate('tentang', { aboutSection: 'visi-misi' })}
                       className="text-sm font-semibold text-[#0D2546] underline decoration-[#C8962E] underline-offset-4 hover:text-[#B8841E] cursor-pointer whitespace-nowrap"
                     >
-                      Visi &amp; Misi Perusahaan
+                      {isEn ? 'Company Vision & Mission' : 'Visi & Misi Perusahaan'}
                     </button>
                   </div>
                 </motion.div>
@@ -321,13 +335,13 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-10">
                 <div>
                   <div className="text-xs font-semibold tracking-wider text-[#B8841E]">
-                    Ringkasan Pilar Layanan
+                    {isEn ? 'Service Pillars Overview' : 'Ringkasan Pilar Layanan'}
                   </div>
                   <h2
                     className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#07172E]"
                     style={{ textWrap: 'balance' }}
                   >
-                    Enam Layanan Utama Teknik &amp; Kepatuhan Industri
+                    {isEn ? 'Our Six Core Services' : 'Enam Layanan Utama Kami'}
                   </h2>
                 </div>
                 <button
@@ -335,13 +349,15 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                   onClick={() => onNavigate('layanan', { serviceId: null })}
                   className="inline-flex items-center gap-2 self-start rounded border border-[#07172E] bg-[#07172E] px-5 py-2.5 text-sm font-semibold text-[#F0CE75] transition-colors hover:bg-[#0D2546] cursor-pointer whitespace-nowrap"
                 >
-                  <span>Buka Katalog Lengkap Layanan</span>
+                  <span>
+                    {isEn ? 'Open Full Service Catalog' : 'Buka Katalog Lengkap Layanan'}
+                  </span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {SERVICES.map((service, idx) => (
+                {services.map((service, idx) => (
                   <motion.div
                     key={service.id}
                     initial={{ opacity: 0, y: 16 }}
@@ -371,7 +387,9 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                         onClick={() => onNavigate('layanan', { serviceId: service.id })}
                         className="inline-flex items-center gap-2 text-xs font-semibold text-[#F0CE75] hover:text-white transition-colors cursor-pointer"
                       >
-                        <span>Lihat Ruang Lingkup di Layanan</span>
+                        <span>
+                          {isEn ? 'View Scope in Services' : 'Lihat Ruang Lingkup di Layanan'}
+                        </span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -388,12 +406,12 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
             <div className="rounded-xl border border-[#C8962E]/65 bg-[#0D2546]/90 p-6 sm:p-10 shadow-[0_24px_80px_rgba(4,12,26,0.65)]">
               <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <div className="relative h-full min-h-[280px] aspect-[3/4] lg:aspect-auto overflow-hidden rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-1.5 shadow-xl">
+                  <div className="relative h-full min-h-[240px] aspect-[3/2] lg:aspect-auto overflow-hidden rounded-lg border border-[#C8962E]/60 bg-[#07172E] p-1.5 shadow-xl">
                     <img
-                      src="/images/home/elink3.jpeg"
-                      alt="Tim fabrikasi dan pengelasan PT ENERGI LINTANG KALIMA (ELINK)"
+                      src="/images/home/elink7.jpeg"
+                      alt="Tim inspeksi pengelasan PT. ENERGI LINTANG KALIMA (ELINK)"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full rounded object-cover object-top"
+                      className="h-full w-full rounded object-cover object-center"
                     />
                   </div>
                 </div>
@@ -406,11 +424,14 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                     className="font-display text-2xl sm:text-3xl font-bold text-white leading-tight"
                     style={{ textWrap: 'balance' }}
                   >
-                    Siap Menjaga Keandalan &amp; Kepatuhan Fasilitas Industri Anda
+                    {isEn
+                      ? 'We Are Ready to Safeguard Reliability & Partner with Your Business'
+                      : 'Kami Siap Menjaga Keandalan & Menjadi Partner dari Usaha Anda'}
                   </h2>
                   <p className="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Diskusikan kebutuhan sertifikasi K3, inspeksi mekanikal-elektrikal, pengujian NDT,
-                    atau instalasi sistem energi bersama tim teknis PT ENERGI LINTANG KALIMA.
+                    {isEn
+                      ? 'Discuss your requirements to achieve the optimal engineering solution with our team at PT. ENERGI LINTANG KALIMA (ELINK).'
+                      : 'Diskusikan untuk mendapatkan solusi yang terbaik bersama tim kami PT. ENERGI LINTANG KALIMA (ELINK)'}
                   </p>
                   <div className="pt-2">
                     <a
@@ -420,7 +441,11 @@ export function HomeView({ isFloatingCta, onNavigate }: HomeViewProps) {
                       className="inline-flex items-center gap-2 rounded border border-[#F0CE75] gold-gradient-bg px-6 py-3.5 text-sm font-bold text-[#07172E] transition-transform hover:brightness-105 active:scale-[0.98]"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Konsultasi Gratis via WhatsApp</span>
+                      <span>
+                        {isEn
+                          ? 'Free Consultation via WhatsApp'
+                          : 'Konsultasi Gratis via WhatsApp'}
+                      </span>
                     </a>
                   </div>
                 </div>

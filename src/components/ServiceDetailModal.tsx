@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
+import { useLanguage } from '../context/LanguageContext';
 import { ServiceItem } from '../data/services';
 
 interface ServiceDetailModalProps {
@@ -16,6 +17,7 @@ interface ServiceDetailModalProps {
 }
 
 export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps) {
+  const { lang } = useLanguage();
   useEffect(() => {
     if (!service) return;
     const prevOverflow = document.body.style.overflow;
@@ -32,7 +34,10 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
   }, [service, onClose]);
 
   const buildWhatsappHref = (title: string) => {
-    const text = `Halo PT ENERGI LINTANG KALIMA (ELINK), saya ingin berkonsultasi mengenai layanan "${title}". Mohon informasi teknis dan jadwal survei/penawaran.`;
+    const text =
+      lang === 'en'
+        ? `Hello PT. ENERGI LINTANG KALIMA (ELINK), I would like to consult regarding "${title}". Please share technical details and a survey/quotation schedule.`
+        : `Halo PT. ENERGI LINTANG KALIMA (ELINK), saya ingin berkonsultasi mengenai layanan "${title}". Mohon informasi teknis dan jadwal survei/penawaran.`;
     return `${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
   };
 
@@ -65,7 +70,9 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             <div className="flex items-start justify-between gap-4 border-b border-[#C8962E]/25 bg-[#0D2546] px-5 py-5 sm:px-7">
               <div>
                 <div className="font-mono text-xs tracking-wider text-[#E5BE5E]">
-                  Layanan {service.index} · Spesifikasi Teknis
+                  {lang === 'en'
+                    ? `Service ${service.index} · Technical Specifications`
+                    : `Layanan ${service.index} · Spesifikasi Teknis`}
                 </div>
                 <h3
                   id="service-modal-title"
@@ -77,7 +84,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Tutup detail layanan"
+                aria-label={lang === 'en' ? 'Close service details' : 'Tutup detail layanan'}
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[#C8962E]/40 bg-[#07172E] text-slate-200 transition-colors hover:border-[#F0CE75] hover:text-[#F0CE75] cursor-pointer"
               >
                 <X className="h-5 w-5" />
@@ -102,7 +109,11 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
                   <div className="rounded border border-[#C8962E]/25 bg-[#0A1E3B] p-4 sm:p-5">
                     <div className="flex items-center gap-2 text-sm font-semibold text-[#F0CE75]">
                       <ShieldCheck className="h-4 w-4 shrink-0" />
-                      <span>Standar &amp; Regulasi Acuan</span>
+                      <span>
+                        {lang === 'en'
+                          ? 'Reference Standards & Regulations'
+                          : 'Standar & Regulasi Acuan'}
+                      </span>
                     </div>
                     <ul className="mt-3 space-y-2">
                       {service.standards.map((std) => (
@@ -154,7 +165,9 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
               {/* Execution Methodology */}
               <div className="rounded border border-[#C8962E]/25 bg-[#F6F8FB] p-4 sm:p-5 text-[#07172E]">
                 <h4 className="font-display text-sm font-bold text-[#07172E]">
-                  Tahapan Eksekusi &amp; Pengendalian Mutu
+                  {lang === 'en'
+                    ? 'Execution Stages & Quality Control'
+                    : 'Tahapan Eksekusi & Pengendalian Mutu'}
                 </h4>
                 <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {service.methodology.map((step, idx) => (
@@ -175,7 +188,9 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
             {/* Modal Footer Action */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-[#C8962E]/25 bg-[#0D2546] px-5 py-4 sm:px-7 shrink-0">
               <div className="text-xs text-slate-300">
-                Butuh jadwal survei atau penawaran resmi? Hubungi tim service kami.
+                {lang === 'en'
+                  ? 'Need a site survey schedule or official quotation? Contact our service team.'
+                  : 'Butuh jadwal survei atau penawaran resmi? Hubungi tim service kami.'}
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -183,7 +198,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
                   onClick={onClose}
                   className="rounded border border-slate-500/50 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:border-slate-300 hover:text-white transition-colors cursor-pointer"
                 >
-                  Tutup
+                  {lang === 'en' ? 'Close' : 'Tutup'}
                 </button>
                 <a
                   href={buildWhatsappHref(service.title)}
@@ -192,7 +207,7 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
                   className="inline-flex items-center justify-center gap-2 rounded border border-[#F0CE75]/80 gold-gradient-bg px-5 py-2.5 text-xs sm:text-sm font-bold text-[#07172E] shadow-lg transition-transform duration-150 hover:brightness-105 active:scale-[0.98] whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Konsultasi via WhatsApp</span>
+                  <span>{lang === 'en' ? 'Consult via WhatsApp' : 'Konsultasi via WhatsApp'}</span>
                 </a>
               </div>
             </div>

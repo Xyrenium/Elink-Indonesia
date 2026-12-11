@@ -20,7 +20,7 @@ export function BrandMark({ onClick }: BrandMarkProps) {
           alt="Logo ELINK"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 object-contain shrink-0 [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.65))_drop-shadow(0_0_8px_rgba(255,255,255,0.38))] transition-transform duration-200 group-hover:scale-[1.03]"
+          className="h-13 w-13 sm:h-15 sm:w-15 md:h-[66px] md:w-[66px] object-contain shrink-0 [filter:brightness(1.14)_contrast(1.06)_drop-shadow(0_0_2px_rgba(255,255,255,0.92))_drop-shadow(0_0_6px_rgba(255,255,255,0.72))_drop-shadow(0_0_12px_rgba(255,255,255,0.45))] transition-transform duration-200 group-hover:scale-[1.03]"
         />
       ) : (
         <span className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[#C8962E]/70 bg-[#0D2546] shadow-[0_0_16px_rgba(200,150,46,0.18)] transition-colors group-hover:border-[#F0CE75]">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LanguageProvider } from './context/LanguageContext';
 import { ServiceCategoryId } from './data/services';
 import { AboutSection, MainPage } from './types/navigation';
 import { Navbar } from './components/Navbar';
@@ -9,7 +10,7 @@ import { AboutView } from './views/AboutView';
 import { ServicesView } from './views/ServicesView';
 import { ContactView } from './views/ContactView';
 
-export default function App() {
+function AppShell() {
   const [activePage, setActivePage] = useState<MainPage>('beranda');
   const [aboutSection, setAboutSection] = useState<AboutSection>('profil');
   const [focusedService, setFocusedService] = useState<ServiceCategoryId | null>(null);
@@ -82,5 +83,13 @@ export default function App() {
 
       <MorphingConsultCta isFloating={isFloatingCta} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }
