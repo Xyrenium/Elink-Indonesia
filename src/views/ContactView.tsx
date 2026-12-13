@@ -212,14 +212,14 @@ export function ContactView() {
                   style={{ textWrap: 'balance' }}
                 >
                   {isEn
-                    ? 'Ready for Site Visits Across Industrial Estates & Nationwide'
-                    : 'Tim Lapangan Siap Mendampingi ke Lokasi Industri & Proyek Anda'}
+                    ? 'Supported By Competent And Certified Personnel'
+                    : 'Didukung Tim Personel Yang Berkompeten Dan Bersertifikat'}
                 </h2>
 
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
                   {isEn
-                    ? 'Our certified engineers and inspectors are ready to visit your factory, power plant, commercial building, or warehouse across Bekasi, Cikarang, Karawang, Jabodetabek, and throughout Indonesia.'
-                    : 'Engineer dan inspektor bersertifikat kami siap melakukan kunjungan survei lokasi, pemeriksaan sistem mekanikal elektrikal, pengujian NDT, maupun verifikasi kelayakan operasi di kawasan industri Bekasi, Cikarang, Karawang, Jabodetabek, hingga seluruh Indonesia.'}
+                    ? 'Our team is ready to conduct site survey visits, system inspections, and initial feasibility verifications across Indonesia.'
+                    : 'Tim kami siap melakukan kunjungan survei lokasi, pemeriksaan sistem, maupun verifikasi awal kelayakan hingga seluruh Indonesia'}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">

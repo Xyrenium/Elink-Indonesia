@@ -146,7 +146,7 @@ export function AboutView({ activeSection, onSelectSection }: AboutViewProps) {
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
                   {isEn
                     ? 'PT. ENERGI LINTANG KALIMA (ELINK) is a technical services company supported by certified experts and personnel with proven competence in each respective field.'
-                    : 'PT. ENERGI LINTANG KALIMA (ELINK) adalah perusahaan jasa dengan dukungan tenaga ahli dan personel yang bersertifikat serta memiliki kompetensi di masing - masing bidang.'}
+                    : 'PT. ENERGI LINTANG KALIMA (ELINK) adalah perusahaan jasa dengan dukungan tenaga ahli dan personel yang bersertifikat serta memiliki kompetensi dibidang masing-masing.'}
                 </p>
                 <p className="text-base leading-relaxed text-[#0D2546]/90">
                   {isEn ? (
