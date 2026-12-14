@@ -33,7 +33,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'sertifikasi',
     index: '01',
-    menuLabel: 'Sertifikasi dan re-sertifikasi',
+    menuLabel: 'Sertifikasi & Re-Sertifikasi',
     title: 'Sertifikasi & Re-Sertifikasi',
     shortSummary: 'Pengurusan perizinan berbagai bidang.',
     highlights: ['K3', 'SIA / SILO', 'SIO', 'SLO', 'SLF', 'RKK / SKK'],
@@ -74,7 +74,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'inspeksi',
     index: '02',
-    menuLabel: 'Inspeksi dan assessment',
+    menuLabel: 'Inspeksi & Assessment',
     title: 'Inspeksi & Assessment',
     shortSummary:
       'Pemeriksaan, penilaian, uji fungsi kondisi fisik, performa termal, integritas struktur, uji fungsi dan keandalan proteksi sistem mekanikal maupun elektrikal.',
@@ -113,7 +113,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'welding-ndt',
     index: '03',
-    menuLabel: 'Welding inspektor dan ndt',
+    menuLabel: 'Welding Inspektor & NDT',
     title: 'Welding Inspector & NDT',
     shortSummary:
       'Pengawasan dan pemeriksaan serta pengujian hasil dari pengelasan dengan metode tidak merusak (Non Destructive Testing) oleh inspector ASNT level II',
@@ -154,7 +154,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'servis-installer',
     index: '04',
-    menuLabel: 'Servis & installer',
+    menuLabel: 'Servis & Installer',
     title: 'Servis & Installer Mekanikal - Elektrikal',
     shortSummary:
       'Pekerjaan instalasi baru, retrofit, commissioning, dan perawatan berkala sistem energi, proteksi petir, serta panel distribusi.',
@@ -203,7 +203,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'manpower',
     index: '05',
-    menuLabel: 'Teknikal & manpower',
+    menuLabel: 'Teknikal & Manpower',
     title: 'Teknikal & Manpower',
     shortSummary:
       'Penyediaan dan pengurusan lisensi operator serta tenaga ahli teknik industri bersertifikat resmi Kemnaker RI.',
@@ -240,7 +240,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'konsultasi',
     index: '06',
-    menuLabel: 'Konsultasi teknis',
+    menuLabel: 'Konsultasi Teknis',
     title: 'Konsultasi Teknis',
     shortSummary:
       'Sesi konsultasi gratis perencanaan, troubleshooting, efisiensi energi, dan kepatuhan regulasi sistem mekanikal & elektrikal.',
